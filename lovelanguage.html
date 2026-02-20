@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Love Language | Relationship Dynamics</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ICONS (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        love: {
+                            words: '#3B82F6', // Blue
+                            acts: '#10B981',  // Green
+                            gifts: '#F59E0B', // Orange
+                            time: '#8B5CF6',  // Purple
+                            touch: '#E11D48', // Red
+                        },
+                        ios: {
+                            bg: '#FFF0F5' // Very light pink bg
+                        }
+                    },
+                    animation: {
+                        'float': 'float 10s ease-in-out infinite',
+                        'float-delayed': 'float 12s ease-in-out infinite reverse',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '50%': { transform: 'translate(20px, -20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* AURORA BACKGROUND BLOBS (Romantic Theme) */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #FBCFE8; animation: float 15s infinite; } /* Pink */
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #DDD6FE; animation: float-delayed 18s infinite; } /* Lavender */
+        .blob-3 { top: 40%; left: 30%; width: 400px; height: 400px; background: #FECDD3; animation: pulse-slow 10s infinite; } /* Rose */
+
+        /* GLASSMORPHISM CARD */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.1); /* Pinkish shadow */
+        }
+
+        /* IOS SQUIRCLE ICON */
+        .ios-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .ios-icon:active { transform: scale(0.95); }
+        .ios-icon::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 45%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+            border-bottom-left-radius: 100%; border-bottom-right-radius: 100%;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: 0; } }
+        
+        .slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+        .slide-out-right { animation: slideOutRight 0.3s ease-in forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+    </style>
+</head>
+<body class="bg-ios-bg text-slate-800 antialiased min-h-screen relative selection:bg-pink-500 selection:text-white">
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- NAV BAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4">
+        <div class="max-w-2xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="glass-card px-4 py-2 rounded-full flex items-center gap-2 hover:bg-white/90 transition text-sm font-semibold text-slate-600">
+                <i class="fa-solid fa-arrow-left"></i> Home
+            </a>
+            <div class="glass-card px-3 py-1 rounded-full text-xs font-bold text-slate-500 tracking-widest uppercase">
+                Love Language Test
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container mx-auto max-w-2xl px-5 pt-24 pb-12 min-h-screen flex flex-col justify-center">
+        
+        <!-- SECTION: INTRO -->
+        <div id="intro-view" class="fade-in text-center">
+            <div class="mb-6 flex justify-center">
+                <div class="ios-icon bg-gradient-to-br from-pink-500 to-rose-500 w-20 h-20 rounded-3xl shadow-pink-500/30">
+                    <i class="fa-solid fa-heart text-3xl text-white z-10"></i>
+                </div>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mb-4 leading-tight">
+                Bahasa Cinta <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600">& Relasi</span>
+            </h1>
+            
+            <p class="font-sans text-slate-600 text-lg mb-8 leading-relaxed">
+                Apa yang membuatmu merasa paling dicintai? Temukan <strong>Love Language</strong> utamamu untuk membangun hubungan yang lebih harmonis.
+            </p>
+
+            <!-- Library Grid Preview -->
+            <div class="glass-card rounded-3xl p-6 mb-8 text-left">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif font-bold text-lg text-slate-700">5 Bahasa Cinta</h3>
+                    <button onclick="openLibraryModal()" class="text-xs font-bold text-pink-600 hover:underline">LIHAT SEMUA</button>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+                    <div id="intro-library-preview" class="flex gap-3 w-full justify-between"></div>
+                </div>
+            </div>
+
+            <button onclick="startTest()" class="group relative w-full py-4 rounded-2xl bg-slate-900 text-white font-sans font-bold text-lg shadow-xl shadow-slate-900/20 overflow-hidden transition transform hover:scale-[1.02]">
+                <span class="relative z-10">Mulai Tes (20 Skenario)</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            </button>
+        </div>
+
+        <!-- SECTION: QUIZ -->
+        <div id="quiz-view" class="hidden">
+            <div class="glass-card rounded-2xl p-4 mb-6 flex items-center gap-4">
+                <div class="ios-icon bg-gradient-to-br from-slate-700 to-slate-900 w-10 h-10 shrink-0">
+                    <span id="q-num" class="text-white font-bold font-sans z-10">1</span>
+                </div>
+                <div class="w-full">
+                    <div class="flex justify-between text-xs font-bold text-slate-400 mb-1 uppercase tracking-wider">
+                        <span>Progress</span>
+                        <span>20 Skenario</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-purple-500 w-0 transition-all duration-500 ease-out"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="font-serif text-2xl md:text-3xl text-slate-800 font-bold mb-2 text-center">
+                Mana yang Lebih Berarti Bagimu?
+            </h2>
+            <p class="text-center text-slate-500 text-sm mb-6 italic">Bayangkan skenario ini terjadi dengan orang yang paling kamu sayang.</p>
+
+            <div id="options-container" class="space-y-3"></div>
+
+            <div class="flex gap-3 mt-8">
+                <button id="btn-back" onclick="prevQ()" disabled class="flex-1 py-3 rounded-xl bg-white/50 text-slate-500 font-bold border border-white disabled:opacity-50 transition hover:bg-white">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: RESULT -->
+        <div id="result-view" class="hidden">
+            <div class="glass-card rounded-[2rem] p-8 text-center mb-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500"></div>
+                
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Bahasa Cinta Utamamu</p>
+                
+                <div class="flex justify-center mb-4">
+                    <div id="res-icon" class="ios-icon w-24 h-24 rounded-3xl shadow-xl z-10">
+                        <i id="res-fa-icon" class="fa-solid fa-heart text-4xl text-white"></i>
+                    </div>
+                </div>
+
+                <h2 id="res-name" class="font-serif text-3xl md:text-4xl font-bold text-slate-800 mb-3">The Name</h2>
+                <p id="res-desc" class="font-sans text-slate-500 italic text-sm border-t border-slate-200 pt-3 mx-auto max-w-xs"></p>
+            </div>
+
+            <!-- Score Chart (Bars) -->
+            <div class="glass-card rounded-2xl p-6 mb-4">
+                <h3 class="font-serif font-bold text-lg text-slate-800 mb-4">📊 Komposisi Cintamu</h3>
+                <div id="score-bars" class="space-y-3">
+                    <!-- Bars injected via JS -->
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-6 bg-white/60">
+                    <h3 class="font-serif font-bold text-lg text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-yellow-500"></i> Cara Memahami Dirimu
+                    </h3>
+                    <p id="res-self-tip" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 border-l-4 border-l-pink-400 bg-white/60">
+                    <strong class="block text-pink-600 text-xs uppercase font-bold mb-2">💌 Kode Keras buat Pasanganmu</strong>
+                    <ul id="res-tips" class="space-y-2 text-sm text-slate-600 list-disc pl-4 marker:text-pink-400"></ul>
+                    <p class="text-xs text-slate-400 mt-2 italic">*Tunjukkan hasil ini ke dia biar dia paham kode kamu!</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-4">
+                    <button onclick="shareWhatsapp()" class="col-span-1 py-3 rounded-xl bg-[#25D366] text-white font-bold shadow-lg shadow-green-500/20 transition hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Share
+                    </button>
+                    <button onclick="location.reload()" class="col-span-1 py-3 rounded-xl bg-slate-800 text-white font-bold shadow-lg shadow-slate-800/20 transition hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Ulang
+                    </button>
+                </div>
+                 <button onclick="openLibraryModal()" class="w-full mt-3 py-3 rounded-xl bg-white/60 text-pink-600 font-bold border border-white transition hover:bg-white">
+                    <i class="fa-solid fa-book-open mr-2"></i> Pustaka 5 Bahasa Cinta
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- LIBRARY MODAL (FLOATING CENTER) -->
+    <div id="library-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop" onclick="closeLibraryModal()"></div>
+        
+        <!-- Modal Wrapper -->
+        <div id="modal-content" class="relative w-[90%] max-w-[500px] h-[80vh] bg-[#FFF0F5] rounded-3xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform scale-90 opacity-0 translate-y-10">
+            
+            <!-- VIEW 1: LIST -->
+            <div id="lib-view-list" class="flex flex-col h-full">
+                <div class="p-5 border-b border-pink-100 flex justify-between items-center bg-white/80 backdrop-blur-md shrink-0 z-10">
+                    <h3 class="font-serif font-bold text-xl text-slate-800">Kamus Cinta</h3>
+                    <button onclick="closeLibraryModal()" class="w-8 h-8 bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-3 pb-24 scroll-smooth" id="library-content">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+
+            <!-- VIEW 2: DETAIL -->
+            <div id="lib-view-detail" class="hidden absolute inset-0 bg-[#FFF0F5] z-20 flex flex-col h-full">
+                <div class="p-5 border-b border-pink-100 flex items-center gap-3 bg-white/80 backdrop-blur-md shrink-0 z-10">
+                    <button onclick="hideLibraryDetail()" class="text-pink-600 font-medium flex items-center gap-1 py-1 px-2 -ml-2 rounded-lg hover:bg-white transition">
+                        <i class="fa-solid fa-chevron-left"></i> Kembali
+                    </button>
+                    <h3 class="font-bold text-slate-800 ml-auto mr-auto pr-8">Detail Bahasa</h3>
+                </div>
+                
+                <div class="flex-1 overflow-y-auto p-5 pb-24 scroll-smooth">
+                    <div class="glass-card rounded-[2rem] p-6 text-center mb-6 relative overflow-hidden bg-white">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-200 via-pink-300 to-pink-200"></div>
+                        <div class="flex justify-center mb-4 mt-2">
+                            <div id="lib-det-icon" class="ios-icon w-20 h-20 rounded-3xl shadow-xl z-10">
+                                <i id="lib-det-fa" class="fa-solid fa-heart text-3xl text-white"></i>
+                            </div>
+                        </div>
+                        <h2 id="lib-det-name" class="font-serif text-2xl font-bold text-slate-800 mb-2">The Name</h2>
+                        <p id="lib-det-desc" class="font-sans text-slate-500 italic text-sm"></p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl p-5 bg-white/60">
+                            <strong class="block text-slate-800 text-xs uppercase tracking-wide mb-2"><i class="fa-solid fa-circle-info"></i> Psikologi Dibaliknya</strong>
+                            <p id="lib-det-self" class="text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-pink-400 bg-white/60">
+                            <strong class="block text-pink-600 text-xs uppercase font-bold mb-2">Cara Membahagiakan Mereka</strong>
+                            <ul id="lib-det-tips" class="space-y-2 text-sm text-slate-600 list-disc pl-4"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA & CONTENT ---
+        const typeAssets = {
+            "W": { color: "from-blue-400 to-blue-600", icon: "fa-comments", shadow: "shadow-blue-500/30", label: "Words of Affirmation" },
+            "A": { color: "from-emerald-400 to-teal-500", icon: "fa-hands-holding-circle", shadow: "shadow-emerald-500/30", label: "Acts of Service" },
+            "G": { color: "from-amber-400 to-orange-500", icon: "fa-gift", shadow: "shadow-orange-500/30", label: "Receiving Gifts" },
+            "T": { color: "from-violet-400 to-purple-600", icon: "fa-clock", shadow: "shadow-purple-500/30", label: "Quality Time" },
+            "P": { color: "from-rose-400 to-pink-600", icon: "fa-hand-holding-heart", shadow: "shadow-pink-500/30", label: "Physical Touch" }
+        };
+
+        const db = {
+            "W": {
+                name: "Words of Affirmation",
+                desc: "Pujian tulus, dukungan verbal, dan kata-kata manis adalah segalanya.",
+                selfTip: "Kamu merasa paling dihargai saat didengar dan dipuji. Kritik tajam atau kata-kata kasar bisa melukaimu sangat dalam dibanding tipe lain.",
+                tips: [
+                    "Sering-seringlah bilang 'Aku sayang kamu' atau 'Terima kasih'.",
+                    "Puji penampilannya atau hasil kerjanya secara spesifik.",
+                    "Tinggalkan pesan manis di sticky notes atau chat acak di siang hari.",
+                    "Hindari membentak atau mengkritik dengan kata-kata kasar."
+                ]
+            },
+            "A": {
+                name: "Acts of Service",
+                desc: "Talk is cheap. Bagimu, cinta itu kata kerja (Action).",
+                selfTip: "Kamu merasa dicintai saat bebanmu diringankan. Janji manis tanpa bukti hanya akan membuatmu kesal.",
+                tips: [
+                    "Bantu dia tanpa diminta (inisiatif itu seksi!).",
+                    "Lakukan tugas-tugas kecil yang dia benci (cuci piring, buang sampah).",
+                    "Kalau janji mau bantu, tepati segera. Jangan ditunda.",
+                    "Tanya: 'Ada yang bisa aku bantu hari ini?'"
+                ]
+            },
+            "G": {
+                name: "Receiving Gifts",
+                desc: "Hadiah adalah simbol visual bahwa kamu dipikirkan & diingat.",
+                selfTip: "Bukan matre, tapi hadiah adalah bukti fisik bahwa seseorang memikirkanmu saat kamu tidak ada. Usaha dibalik hadiah itu yang penting.",
+                tips: [
+                    "Jangan pernah lupakan hari spesial (Ulang tahun/Anniv).",
+                    "Bawakan oleh-oleh kecil saat bepergian (coklat/makanan).",
+                    "Kado buatan tangan (DIY) atau surat tulisan tangan sangat bermakna.",
+                    "Kejutan kecil tanpa alasan di hari biasa itu sangat powerful."
+                ]
+            },
+            "T": {
+                name: "Quality Time",
+                desc: "Waktu dan atensi penuh tanpa gangguan adalah bukti cinta sejati.",
+                selfTip: "Kamu butuh koneksi mendalam. Duduk berdua tapi main HP masing-masing akan membuatmu merasa kesepian.",
+                tips: [
+                    "Letakkan HP saat sedang makan atau ngobrol berdua.",
+                    "Jadwalkan 'Date Night' rutin tanpa gangguan.",
+                    "Jadilah pendengar yang baik, tatap matanya saat bicara.",
+                    "Lakukan aktivitas atau hobi baru bersama-sama."
+                ]
+            },
+            "P": {
+                name: "Physical Touch",
+                desc: "Sentuhan fisik memberimu rasa aman, tenang, dan dicintai.",
+                selfTip: "Jarak fisik seringkali membuatmu merasa ada jarak emosional. Kamu butuh kedekatan fisik untuk me-recharge energimu.",
+                tips: [
+                    "Sering-seringlah memeluk, menggandeng tangan, atau merangkul.",
+                    "Duduk berdekatan saat nonton TV atau di mobil.",
+                    "Sentuhan kecil seperti mengelus punggung atau rambut saat dia stres.",
+                    "Pelukan hangat saat bertemu dan berpisah itu wajib."
+                ]
+            }
+        };
+
+        // Questions (Generalized for Married/Dating/Close Relations)
+        const questions = [
+            { o: [{t:"Pasangan memuji penampilanku.", c:"W"}, {t:"Pasangan memelukku erat.", c:"P"}] },
+            { o: [{t:"Ditemani ngobrol berjam-jam tanpa main HP.", c:"T"}, {t:"Dibantu mengerjakan tugas yang sulit/berat.", c:"A"}] },
+            { o: [{t:"Diberi hadiah kecil tiba-tiba.", c:"G"}, {t:"Disemangati lewat chat/omongan saat lelah.", c:"W"}] },
+            { o: [{t:"Pasangan berinisiatif mengantar/menjemput.", c:"A"}, {t:"Pasangan menggandeng tanganku saat jalan.", c:"P"}] },
+            { o: [{t:"Pergi jalan-jalan/liburan berdua saja.", c:"T"}, {t:"Diberi kado yang memang sedang kuinginkan.", c:"G"}] },
+            { o: [{t:"Dibilang 'Aku sayang kamu' atau 'Aku bangga'.", c:"W"}, {t:"Rumah/kamar dibereskan tanpa diminta.", c:"A"}] },
+            { o: [{t:"Duduk nempel atau bersandar di bahu.", c:"P"}, {t:"Dibelikan makanan favorit saat badmood.", c:"G"}] },
+            { o: [{t:"Pasangan fokus mendengarkan curhatku.", c:"T"}, {t:"Dipuji idenya di depan orang lain.", c:"W"}] },
+            { o: [{t:"Dibantu memperbaiki barang yang rusak.", c:"A"}, {t:"Diberi oleh-oleh setelah dia bepergian.", c:"G"}] },
+            { o: [{t:"Dielus kepala atau dimainkan rambutnya.", c:"P"}, {t:"Melakukan hobi bersama pasangan.", c:"T"}] },
+            { o: [{t:"Dapat surat/notes ucapan manis.", c:"W"}, {t:"Dirawat dengan sigap saat sakit.", c:"A"}] },
+            { o: [{t:"Dapat kado buatan tangan (DIY).", c:"G"}, {t:"Dicium kening atau pipi.", c:"P"}] },
+            { o: [{t:"Deep talk tentang masa depan.", c:"T"}, {t:"Dipuji pintar atau hebat.", c:"W"}] },
+            { o: [{t:"Diambilkan minum/makan.", c:"A"}, {t:"Pasangan ingat hari spesial & kasih kado.", c:"G"}] },
+            { o: [{t:"Pelukan lama di sofa/kasur.", c:"P"}, {t:"Jalan-jalan santai berdua tanpa gangguan.", c:"T"}] },
+            { o: [{t:"Dibilang 'Terima kasih' atas hal kecil.", c:"W"}, {t:"Dibelikan barang kecil yang lucu/unik.", c:"G"}] },
+            { o: [{t:"Dibantu angkat barang berat.", c:"A"}, {t:"Dirangkul saat di tempat umum.", c:"P"}] },
+            { o: [{t:"Menghabiskan akhir pekan full berdua.", c:"T"}, {t:"Disemangati saat aku gagal.", c:"W"}] },
+            { o: [{t:"Dapat kejutan hadiah di hari biasa.", c:"G"}, {t:"Dipijat bahunya saat pegal.", c:"A"}] },
+            { o: [{t:"Ditatap matanya dalam-dalam saat bicara.", c:"T"}, {t:"Disentuh (cubit/toel) dengan gemas.", c:"P"}] }
+        ];
+
+        // --- STATE & LOGIC ---
+        let idx = 0;
+        let scores = { W:0, A:0, G:0, T:0, P:0 };
+        let history = []; 
+        let finalType = null;
+
+        function init() {
+            renderLibraryPreview();
+            renderLibraryList();
+        }
+
+        function startTest() {
+            document.getElementById('intro-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            document.getElementById('quiz-view').classList.add('fade-in');
+            renderQ();
+        }
+
+        function renderQ() {
+            if(idx >= questions.length) { showResult(); return; }
+
+            const q = questions[idx];
+            document.getElementById('q-num').innerText = idx + 1;
+            const pct = ((idx) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = pct + '%';
+            
+            const div = document.getElementById('options-container');
+            div.innerHTML = '';
+            
+            // Randomize options
+            let shuffled = [...q.o].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((opt) => {
+                const btn = document.createElement('div');
+                btn.className = `glass-card p-4 rounded-xl cursor-pointer transition transform hover:scale-[1.01] hover:bg-white hover:shadow-lg flex items-center gap-3 group border border-pink-100`;
+                
+                // Icon based on type
+                const asset = typeAssets[opt.c];
+                
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-pink-50 flex items-center justify-center text-pink-300 group-hover:bg-pink-500 group-hover:text-white transition shrink-0">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <span class="font-sans font-medium text-slate-700 text-md leading-snug">${opt.t}</span>
+                `;
+                btn.onclick = () => nextQ(opt.c);
+                div.appendChild(btn);
+            });
+            
+            document.getElementById('btn-back').disabled = (idx === 0);
+        }
+
+        function nextQ(val) {
+            scores[val]++;
+            history.push(val);
+            idx++;
+            renderQ();
+        }
+
+        function prevQ() {
+            if(idx > 0) {
+                let last = history.pop();
+                scores[last]--;
+                idx--;
+                renderQ();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.remove('hidden');
+            document.getElementById('result-view').classList.add('fade-in');
+
+            // Calculate Winner
+            let max = -1;
+            let win = "W";
+            for (let key in scores) {
+                if (scores[key] > max) {
+                    max = scores[key];
+                    win = key;
+                }
+            }
+            finalType = win;
+
+            const d = db[finalType];
+            const asset = typeAssets[finalType];
+
+            // Render Header
+            document.getElementById('res-name').innerText = d.name;
+            document.getElementById('res-desc').innerText = `"${d.desc}"`;
+            
+            // Render Icon
+            const iconDiv = document.getElementById('res-icon');
+            iconDiv.className = `ios-icon w-24 h-24 rounded-3xl shadow-xl z-10 bg-gradient-to-br ${asset.color} ${asset.shadow}`;
+            document.getElementById('res-fa-icon').className = `fa-solid ${asset.icon} text-4xl text-white z-10`;
+
+            // Render Advice
+            document.getElementById('res-self-tip').innerText = d.selfTip;
+            document.getElementById('res-tips').innerHTML = d.tips.map(t => `<li>${t}</li>`).join('');
+
+            // Render Bar Chart
+            const barsContainer = document.getElementById('score-bars');
+            barsContainer.innerHTML = '';
+            
+            // Sort scores for display
+            const sortedScores = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+            
+            sortedScores.forEach(([key, val]) => {
+                const percentage = Math.max(10, (val / 20) * 100); // Min 10% for visuals
+                const a = typeAssets[key];
+                
+                barsContainer.innerHTML += `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${a.color} flex items-center justify-center text-white text-xs shadow-sm shrink-0">
+                            <i class="fa-solid ${a.icon}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                                <span>${a.label}</span>
+                                <span>${Math.round((val/20)*100)}%</span>
+                            </div>
+                            <div class="h-2 w-full bg-white rounded-full overflow-hidden border border-pink-100">
+                                <div class="h-full rounded-full bg-gradient-to-r ${a.color}" style="width:${percentage}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            window.scrollTo(0,0);
+        }
+
+        // --- LIBRARY LOGIC ---
+        function renderLibraryPreview() {
+            const container = document.getElementById('intro-library-preview');
+            Object.keys(db).forEach(key => {
+                const a = typeAssets[key];
+                container.innerHTML += `
+                    <div onclick="openLibraryModal('${key}')" class="cursor-pointer shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${a.color} flex items-center justify-center text-white shadow-md hover:-translate-y-1 transition">
+                        <i class="fa-solid ${a.icon}"></i>
+                    </div>
+                `;
+            });
+        }
+
+        function renderLibraryList() {
+            const container = document.getElementById('library-content');
+            Object.keys(db).forEach(key => {
+                const d = db[key];
+                const a = typeAssets[key];
+                container.innerHTML += `
+                    <div onclick="showLibraryDetail('${key}')" class="cursor-pointer bg-white p-5 rounded-2xl shadow-sm border border-pink-100 flex gap-4 hover:bg-pink-50 transition active:scale-95">
+                        <div class="shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${a.color} flex items-center justify-center text-white text-xl shadow-md">
+                                <i class="fa-solid ${a.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h4 class="font-serif font-bold text-lg text-slate-800 flex justify-between items-center">
+                                ${d.name} <i class="fa-solid fa-chevron-right text-xs text-pink-300"></i>
+                            </h4>
+                            <p class="text-sm text-slate-500 italic line-clamp-1">"${d.desc}"</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function showLibraryDetail(key) {
+            const d = db[key];
+            const a = typeAssets[key];
+
+            // Populate Detail View
+            document.getElementById('lib-det-name').innerText = d.name;
+            document.getElementById('lib-det-desc').innerText = `"${d.desc}"`;
+            
+            const iconDiv = document.getElementById('lib-det-icon');
+            iconDiv.className = `ios-icon w-20 h-20 rounded-3xl shadow-xl z-10 bg-gradient-to-br ${a.color} ${a.shadow}`;
+            document.getElementById('lib-det-fa').className = `fa-solid ${a.icon} text-3xl text-white z-10`;
+
+            document.getElementById('lib-det-self').innerText = d.selfTip;
+            document.getElementById('lib-det-tips').innerHTML = d.tips.map(t => `<li>${t}</li>`).join('');
+
+            // Slide Animation
+            const detailDiv = document.getElementById('lib-view-detail');
+            detailDiv.classList.remove('hidden');
+            detailDiv.classList.add('slide-in-right');
+        }
+
+        function hideLibraryDetail() {
+            const detailDiv = document.getElementById('lib-view-detail');
+            detailDiv.classList.add('slide-out-right');
+            setTimeout(() => {
+                detailDiv.classList.add('hidden');
+                detailDiv.classList.remove('slide-out-right', 'slide-in-right');
+            }, 300);
+        }
+
+        function openLibraryModal(targetKey = null) {
+            const modal = document.getElementById('library-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            
+            modal.classList.remove('hidden');
+            
+            // Animasi Masuk
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('scale-90', 'opacity-0', 'translate-y-10');
+                content.classList.add('scale-100', 'opacity-100', 'translate-y-0');
+            }, 10);
+
+            if(targetKey) {
+                showLibraryDetail(targetKey);
+            }
+        }
+
+        function closeLibraryModal() {
+            const modal = document.getElementById('library-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            
+            // Animasi Keluar
+            backdrop.classList.add('opacity-0');
+            content.classList.remove('scale-100', 'opacity-100', 'translate-y-0');
+            content.classList.add('scale-90', 'opacity-0', 'translate-y-10');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('lib-view-detail').classList.add('hidden');
+            }, 300);
+        }
+
+        function shareWhatsapp() {
+            if(!finalType) return;
+            const d = db[finalType];
+            const text = `Aku habis tes Love Language, ternyata bahasa cintaku: ${d.name}!\n\n"${d.desc}"\n\nCek bahasa cintamu di sini!`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // Init
+        init();
+
+    </script>
+</body>
+</html>

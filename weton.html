@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weton Analytica Pro | Personality Hub</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ios: {
+                            bg: '#0F172A',
+                            gold: '#F59E0B',
+                            glass: 'rgba(255, 255, 255, 0.08)',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 10s ease-in-out infinite',
+                        'float-delayed': 'float 12s ease-in-out infinite reverse',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '50%': { transform: 'translate(20px, -20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* AURORA BACKGROUND (Night Theme) */
+        .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: -1; }
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #4F46E5; animation: float 15s infinite; } /* Indigo */
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #D97706; animation: float-delayed 18s infinite; } /* Amber */
+        .blob-3 { top: 40%; left: 30%; width: 400px; height: 400px; background: #10B981; animation: float 12s infinite; } /* Emerald */
+
+        /* GLASSMORPHISM */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Custom Scrollbar for Tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Date Input Styling */
+        input[type="date"] {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 antialiased min-h-screen relative selection:bg-amber-500 selection:text-white pb-20">
+
+    <!-- BACKGROUND -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- HOME BUTTON -->
+    <a href="index.html" class="fixed top-6 left-6 z-50 flex items-center justify-center w-12 h-12 bg-slate-800/80 backdrop-blur-md border border-slate-700 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 group">
+        <i class="fa-solid fa-house text-slate-400 group-hover:text-amber-400"></i>
+    </a>
+
+    <div class="container mx-auto px-4 pt-24 max-w-lg">
+        
+        <!-- HEADER CARD -->
+        <div class="glass-card rounded-3xl p-8 text-center mb-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-400"></div>
+            <div class="text-6xl mb-4 animate-bounce">⚜️</div>
+            <h1 class="font-serif text-3xl font-bold text-amber-400 mb-2">Weton Analytica Pro</h1>
+            <p class="font-sans text-slate-400 text-sm tracking-widest uppercase">Statistika Karakter Tradisional Jawa</p>
+        </div>
+
+        <!-- INFO BOXES -->
+        <div class="space-y-4 mb-8">
+            <div class="bg-slate-800/60 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-slate-300 leading-relaxed">
+                <strong class="block text-amber-400 mb-1">Apa itu Weton?</strong>
+                Weton adalah sistem penanggalan lahir masyarakat Jawa yang memadukan hari tujuh (Saptawara) dan hari pasaran lima (Pancawara). Ini merupakan warisan budaya untuk membaca potensi karakter berdasarkan energi alam.
+            </div>
+
+            <div class="bg-slate-800/60 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-300 leading-relaxed">
+                <strong class="block text-blue-400 mb-1">Sudut Pandang Ilmiah:</strong>
+                Secara akademis, ini disebut <i>Ethno-Psychology</i> atau Ilmu Titen—sebuah metode pengamatan pola perilaku (observasi) yang dikumpulkan selama ratusan tahun.
+            </div>
+        </div>
+
+        <!-- TABS NAVIGATION -->
+        <div class="flex gap-2 mb-6 overflow-x-auto no-scrollbar p-1 bg-slate-800/50 rounded-2xl border border-slate-700/50">
+            <button class="tab-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-amber-500 text-slate-900 shadow-lg" onclick="openTab('pribadi', this)">
+                👤 Karakter
+            </button>
+            <button class="tab-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all duration-300" onclick="openTab('jodoh', this)">
+                ❤️ Jodoh
+            </button>
+            <button class="tab-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all duration-300" onclick="openTab('rezeki', this)">
+                💰 Rezeki
+            </button>
+            <button class="tab-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all duration-300" onclick="openTab('dino', this)">
+                🗓️ Dino Apik
+            </button>
+            <button class="tab-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all duration-300" onclick="openTab('siklus', this)">
+                📈 Siklus
+            </button>
+        </div>
+
+        <!-- INPUT SECTIONS -->
+        <div class="glass-card rounded-3xl p-6 min-h-[200px]">
+            
+            <!-- Pribadi -->
+            <div id="pribadi" class="section-content animate-fade-in">
+                <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Tanggal Lahir Anda</label>
+                <input type="date" id="tgl-pribadi" class="w-full bg-slate-800 border border-slate-600 text-white rounded-xl p-4 mb-4 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all">
+                <button onclick="prosesWeton('pribadi')" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-900 font-bold shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 transition-all transform hover:scale-[1.02]">
+                    Bongkar Jati Diri
+                </button>
+            </div>
+
+            <!-- Jodoh -->
+            <div id="jodoh" class="section-content hidden animate-fade-in">
+                <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Tanggal Lahir Anda</label>
+                <input type="date" id="tgl-anda" class="w-full bg-slate-800 border border-slate-600 text-white rounded-xl p-4 mb-4 focus:ring-2 focus:ring-amber-500 outline-none">
+                
+                <label class="block text-xs font-bold text-pink-400 uppercase tracking-wider mb-2">Tanggal Lahir Pasangan</label>
+                <input type="date" id="tgl-pasangan" class="w-full bg-slate-800 border border-slate-600 text-white rounded-xl p-4 mb-4 focus:ring-2 focus:ring-pink-500 outline-none">
+                
+                <button onclick="prosesWeton('jodoh')" class="w-full py-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 transition-all transform hover:scale-[1.02]">
+                    Hitung Kecocokan
+                </button>
+            </div>
+
+            <!-- Rezeki -->
+            <div id="rezeki" class="section-content hidden animate-fade-in">
+                <label class="block text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Tanggal Lahir</label>
+                <input type="date" id="tgl-rezeki" class="w-full bg-slate-800 border border-slate-600 text-white rounded-xl p-4 mb-4 focus:ring-2 focus:ring-emerald-500 outline-none">
+                <button onclick="prosesWeton('rezeki')" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 transition-all transform hover:scale-[1.02]">
+                    Cek Potensi Karir
+                </button>
+            </div>
+
+            <!-- Dino -->
+            <div id="dino" class="section-content hidden animate-fade-in">
+                <label class="block text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">Tanggal Lahir</label>
+                <input type="date" id="tgl-dino" class="w-full bg-slate-800 border border-slate-600 text-white rounded-xl p-4 mb-4 focus:ring-2 focus:ring-blue-500 outline-none">
+                <button onclick="prosesWeton('dino')" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 transition-all transform hover:scale-[1.02]">
+                    Cari Hari Baik
+                </button>
+            </div>
+
+            <!-- Siklus -->
+            <div id="siklus" class="section-content hidden animate-fade-in">
+                <label class="block text-xs font-bold text-purple-400 uppercase tracking-wider mb-2">Tanggal Lahir</label>
+                <input type="date" id="tgl-siklus" class="w-full bg-slate-800 border border-slate-600 text-white rounded-xl p-4 mb-4 focus:ring-2 focus:ring-purple-500 outline-none">
+                <button onclick="prosesWeton('siklus')" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-500 to-violet-600 text-white font-bold shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 transition-all transform hover:scale-[1.02]">
+                    Analisis Fase Hidup
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT BOX -->
+        <div id="result-box" class="hidden mt-6 glass-card rounded-3xl p-8 border-t-4 border-amber-500 animate-fade-in">
+            <h3 id="res-title" class="font-serif text-2xl font-bold text-amber-400 mb-6 text-center border-b border-white/10 pb-4"></h3>
+            <div id="res-content" class="space-y-6 text-slate-200 leading-relaxed"></div>
+            
+            <button onclick="shareGlobal()" class="w-full mt-8 py-4 rounded-xl bg-[#25D366] text-white font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Bagikan Hasil Lengkap
+            </button>
+        </div>
+
+        <div class="mt-10 text-center text-xs text-slate-500 font-medium">
+            Analyzed via <span class="text-amber-500">PersonalityHub</span> • Cultural Logic System
+        </div>
+
+    </div>
+
+<script>
+    const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const pasaran = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
+    const nHari = [5, 4, 3, 7, 8, 6, 9];
+    const nPasaran = [5, 9, 7, 4, 8];
+
+    // DATABASE UTAMA (KARAKTER HARI + PASARAN)
+    const dbMaster = {
+        "Minggu Legi": { k: "Lakuning Lintang. Anda sosok pendiam, mandiri, dan tidak suka merepotkan orang lain.", d: "Senin Pahing atau Selasa Pon" },
+        "Minggu Pahing": { k: "Lakuning Rembulan. Anda cerdas, berwibawa, namun seringkali merasa kesepian.", d: "Senin Legi atau Selasa Kliwon" },
+        "Minggu Pon": { k: "Lakuning Kembang. Sensitif, artistik, dan sangat menjaga perasaan orang lain.", d: "Senin Wage atau Kamis Legi" },
+        "Minggu Wage": { k: "Lakuning Angin. Lincah, pandai bergaul, namun mudah goyah pendiriannya.", d: "Senin Kliwon atau Jumat Legi" },
+        "Minggu Kliwon": { k: "Lakuning Bumi. Pengayom sejati, sabar, dan memiliki kerendahan hati.", d: "Senin Pahing atau Selasa Wage" },
+        "Senin Legi": { k: "Lakuning Angin. Cerdas dan lincah, namun terkadang kurang percaya diri.", d: "Selasa Pahing atau Rabu Pon" },
+        "Senin Pahing": { k: "Lakuning Bumi. Pekerja keras, hemat, namun waspadai sifat egois.", d: "Selasa Legi atau Kamis Pon" },
+        "Senin Pon": { k: "Lakuning Samudra. Wawasan luas, tenang, namun bisa tegas jika kehormatan diusik.", d: "Selasa Kliwon atau Rabu Wage" },
+        "Senin Wage": { k: "Lakuning Lintang. Tekun, teliti, dan setia. Tipe pengamat yang tajam.", d: "Selasa Pon atau Jumat Legi" },
+        "Senin Kliwon": { k: "Macan Ketawan. Ambisius, kuat, dan sangat setia pada janji.", d: "Selasa Legi atau Sabtu Pon" },
+        "Selasa Legi": { k: "Lakuning Geni. Bersemangat, ceria, dan jujur dalam berpendapat.", d: "Rabu Pahing atau Kamis Pon" },
+        "Selasa Pahing": { k: "Lakuning Kembang. Mempesona dan disukai banyak orang. Bakat komunikasi alami.", d: "Rabu Legi atau Kamis Kliwon" },
+        "Selasa Pon": { k: "Sanggar Waringin. Jiwa pelindung tinggi, tempat bernaung keluarga.", d: "Rabu Wage atau Kamis Legi" },
+        "Selasa Wage": { k: "Lakuning Bumi. Sabar, pendiam, namun memiliki rencana matang.", d: "Rabu Kliwon atau Jumat Legi" },
+        "Selasa Kliwon": { k: "Anggoro Kasih. Daya pikat spiritual kuat. Kata-kata sering didengar.", d: "Rabu Pahing atau Sabtu Pon" },
+        "Rabu Legi": { k: "Padangon Jagur. Strategis, diplomatis, namun galak dalam prinsip.", d: "Kamis Pon atau Jumat Kliwon" },
+        "Rabu Pahing": { k: "Lakuning Banyu. Tenang, fleksibel, dan pandai cari jalan keluar.", d: "Kamis Wage atau Sabtu Legi" },
+        "Rabu Pon": { k: "Lakuning Rembulan. Bijak dan mampu menerangi jalan orang lain.", d: "Kamis Kliwon atau Sabtu Pon" },
+        "Rabu Wage": { k: "Lakuning Angin. Lincah, cepat tanggap, namun perlu lebih sabar.", d: "Kamis Legi atau Jumat Pon" },
+        "Rabu Kliwon": { k: "Lakuning Srengenge. Wibawa alami dan berpegang teguh pada kejujuran.", d: "Kamis Pahing atau Sabtu Kliwon" },
+        "Kamis Legi": { k: "Lakuning Lintang. Cita-cita setinggi bintang dan mandiri.", d: "Jumat Pahing atau Sabtu Pon" },
+        "Kamis Pahing": { k: "Lakuning Gunung. Visi besar dan teguh pendirian.", d: "Jumat Legi atau Sabtu Kliwon" },
+        "Kamis Pon": { k: "Lakuning Banyu. Tenang namun memiliki kekuatan besar di dalam.", d: "Jumat Kliwon atau Sabtu Wage" },
+        "Kamis Wage": { k: "Lakuning Bumi. Realistis, praktis, dan suka menolong sesama.", d: "Jumat Pon atau Senin Pahing" },
+        "Kamis Kliwon": { k: "Lakuning Geni. Penuh ambisi dan pemimpin yang menginspirasi.", d: "Jumat Legi atau Sabtu Pon" },
+        "Jumat Legi": { k: "Lakuning Bintang. Aura menyenangkan dan pusat perhatian pergaulan.", d: "Sabtu Pahing atau Minggu Pon" },
+        "Jumat Pahing": { k: "Lakuning Matahari. Berwibawa, tegas, dan sangat jujur.", d: "Sabtu Legi atau Minggu Kliwon" },
+        "Jumat Pon": { k: "Lakuning Samudra. Tenang, pendiam, dan pemikiran sangat dalam.", d: "Sabtu Kliwon atau Senin Pahing" },
+        "Jumat Wage": { k: "Lakuning Angin. Fleksibel, adaptif, dan pandai cairkan suasana.", d: "Sabtu Pon atau Senin Kliwon" },
+        "Jumat Kliwon": { k: "Lakuning Rembulan. Pesona spiritual dan wibawa yang menenangkan.", d: "Sabtu Pahing atau Minggu Legi" },
+        "Sabtu Legi": { k: "Lakuning Rembulan. Cerdas dan imajinasi strategis yang kuat.", d: "Minggu Pahing atau Senin Kliwon" },
+        "Sabtu Pahing": { k: "Lakuning Srengenge. Wibawa besar dan berani ambil risiko.", d: "Minggu Wage atau Senin Legi" },
+        "Sabtu Pon": { k: "Lakuning Lintang. Mandiri dan memiliki standar kerja tinggi.", d: "Minggu Kliwon atau Selasa Pahing" },
+        "Sabtu Wage": { k: "Lakuning Bumi. Teguh, sabar, dan mengutamakan bukti nyata.", d: "Minggu Pon atau Senin Kliwon" },
+        "Sabtu Kliwon": { k: "Lakuning Gunung. Ketenangan dan keteguhan hati yang luar biasa.", d: "Minggu Pahing atau Kamis Pon" }
+    };
+
+    // DATABASE BARU: FILOSOFI JUMLAH NEPTU (7-18)
+    const dbNeptu = {
+        7: "<b>Pendito Kang Lelaku:</b> Energi Anda seperti pengembara. Tidak betah diam di satu tempat, selalu ingin bergerak, baik secara fisik (traveling) maupun pikiran (imajinatif).",
+        8: "<b>Lakuning Geni (Api):</b> Memiliki semangat yang meledak-ledak. Cepat marah jika tersinggung, namun cepat pula memaafkan.",
+        9: "<b>Lakuning Angin:</b> Karakter yang sangat adaptif dan lincah (gesit). Namun, seperti angin, pendirian Anda mudah goyah oleh pengaruh orang lain.",
+        10: "<b>Pendito Mbangun Teki:</b> Sosok yang cerdas dan suka menasehati orang lain, namun seringkali tidak suka jika dinasehati balik.",
+        11: "<b>Lakuning Setan (Energi Berani):</b> Istilah ini bermakna Anda memiliki keberanian tinggi, percaya diri, dan tidak mudah takut.",
+        12: "<b>Lakuning Kembang:</b> Simbol kedamaian. Anda tipe yang suka mengalah demi kebaikan bersama, tidak suka keributan.",
+        13: "<b>Lakuning Lintang (Bintang):</b> Pribadi yang mandiri, karismatik, namun cenderung introver (kesepian).",
+        14: "<b>Lakuning Rembulan:</b> Penerang di kegelapan. Anda adalah pendengar yang baik, tempat orang mencari solusi. Sifatnya lembut.",
+        15: "<b>Lakuning Srengenge (Matahari):</b> Berwibawa, tegas, dan memiliki jiwa pemimpin alami. Kehadiran Anda menghangatkan.",
+        16: "<b>Lakuning Bumi:</b> Pengayom sejati. Sifatnya sabar, tidak mudah marah, dan sangat membumi/mengayomi.",
+        17: "<b>Lakuning Gunung:</b> Diam, tenang, namun menyimpan potensi besar (seperti magma). Anda cenderung pendiam namun kuat.",
+        18: "<b>Lakuning Paripurna:</b> Angka tertinggi. Memiliki dominasi kuat, ego yang tinggi, namun dibarengi dengan keberanian dan rezeki yang besar."
+    };
+
+    function openTab(id, el) {
+        document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(t => {
+            t.classList.remove('bg-amber-500', 'text-slate-900', 'shadow-lg');
+            t.classList.add('text-slate-400');
+        });
+        document.getElementById(id).classList.remove('hidden');
+        el.classList.remove('text-slate-400');
+        el.classList.add('bg-amber-500', 'text-slate-900', 'shadow-lg');
+        document.getElementById('result-box').classList.add('hidden');
+    }
+
+    function getWetonData(tgl) {
+        if(!tgl) return null;
+        const d = new Date(tgl);
+        const ref = new Date("1900-01-01");
+        const diff = Math.floor((d - ref) / 86400000);
+        return { nama: hari[d.getDay()] + " " + pasaran[(diff + 1) % 5], neptu: nHari[d.getDay()] + nPasaran[(diff + 1) % 5] };
+    }
+
+    function prosesWeton(tipe) {
+        const resBox = document.getElementById('result-box');
+        const resTitle = document.getElementById('res-title');
+        const resContent = document.getElementById('res-content');
+        resContent.innerHTML = "";
+
+        let tglInput = "";
+        if(tipe === 'pribadi') tglInput = document.getElementById('tgl-pribadi').value;
+        else if(tipe === 'jodoh') tglInput = document.getElementById('tgl-anda').value;
+        else if(tipe === 'rezeki') tglInput = document.getElementById('tgl-rezeki').value;
+        else if(tipe === 'dino') tglInput = document.getElementById('tgl-dino').value;
+        else if(tipe === 'siklus') tglInput = document.getElementById('tgl-siklus').value;
+
+        const d = getWetonData(tglInput);
+        if(!d) return alert("Pilih tanggal!");
+        const data = dbMaster[d.nama];
+        const labelStyle = "block text-xs font-bold text-amber-400 uppercase tracking-widest mt-4 mb-1";
+
+        if (tipe === 'pribadi') {
+            resTitle.innerText = "Analisis: " + d.nama;
+            const filosofi = dbNeptu[d.neptu] || "Energi yang seimbang dan unik.";
+            resContent.innerHTML = `
+                <span class="${labelStyle}">Karakter Spesifik</span>
+                <p>${data.k}</p>
+                <span class="${labelStyle}">Filosofi Neptu (${d.neptu})</span>
+                <p>${filosofi}</p>
+            `;
+        } 
+        else if (tipe === 'jodoh') {
+            const dPasangan = getWetonData(document.getElementById('tgl-pasangan').value);
+            if(!dPasangan) return alert("Pilih tanggal lahir pasangan!");
+            const total = d.neptu + dPasangan.neptu;
+            const sisa = total % 8;
+            const dbJodoh = [
+                { hasil: "SUJANAN", arti: "Sabar & Waspada", detail: "Waspadai isu kepercayaan atau gangguan dari pihak ketiga.", tips: "Tutup rapat privasi rumah tangga, bangun kepercayaan lewat kejujuran total." }, 
+                { hasil: "PEGAT", arti: "Waspada Perselisihan", detail: "Rawan terjadi masalah komunikasi yang berujung perpisahan jika tidak dijaga.", tips: "Selesaikan masalah sebelum tidur, jangan biarkan api kecil membesar." }, 
+                { hasil: "RATU", arti: "Mewah & Disegani", detail: "Pasangan ideal yang dihormati lingkungan dan memiliki rezeki yang mengalir lancar.", tips: "Jaga 'Tepo Seliro' (Tenggang Rasa). Jangan sombong meski rezeki lancar." }, 
+                { hasil: "JODOH", arti: "Cocok & Pas", detail: "Saling melengkapi kekurangan satu sama lain secara alami sejak awal bertemu.", tips: "Teruslah eksplorasi hobi baru bersama agar api cinta tidak padam." }, 
+                { hasil: "TOPO", arti: "Prihatin & Sukses", detail: "Awalnya terasa berat/susah, namun akan memetik kesuksesan besar di hari tua.", tips: "Saling menguatkan saat ekonomi sulit, kejayaan Anda ada di masa depan." }, 
+                { hasil: "TINARI", arti: "Murah Rezeki", detail: "Penuh keberuntungan dan sering mendapat rezeki tak terduga dalam perjalanan hidup.", tips: "Jangan lupa bersedekah, rezeki Tinari makin deras jika rajin berbagi." }, 
+                { hasil: "PADU", arti: "Dinamis & Ramai", detail: "Sering berbeda pendapat soal hal kecil, namun ikatan batin kuat.", tips: "Belajar untuk 'ngalah' bergantian. Debat itu bumbu, tapi jangan merusak rasa hormat." }, 
+                { hasil: "PESTHI", arti: "Harmonis & Langgeng", detail: "Hubungan yang diberkati ketenangan jiwa dan minim konflik besar.", tips: "Pertahankan kebiasaan ibadah bersama untuk menjaga ketenangan batin." } 
+            ];
+            const final = dbJodoh[sisa];
+            resTitle.innerText = "Hasil Jodoh: " + final.hasil;
+            resContent.innerHTML = `
+                <span class="${labelStyle}">Analisis Neptu (${total})</span>
+                <p>Hubungan ini masuk kategori <b>${final.hasil} (${final.arti})</b>. ${final.detail}</p>
+                <span class="${labelStyle}">Tips Keharmonisan</span>
+                <p>${final.tips}</p>
+            `;
+        }
+        else if (tipe === 'rezeki') {
+            resTitle.innerText = "Potensi Rezeki: " + d.nama;
+            const dbRezeki = {
+                "Lakuning Lintang": "Bidang Mandiri: Peneliti, Data Analyst, Penulis, atau Akademisi.",
+                "Lakuning Rembulan": "Bidang Jasa: Konsultan, Psikolog, Guru, atau Pelayan Publik.",
+                "Lakuning Srengenge": "Bidang Kepemimpinan: Manager, Pejabat, atau Kepala Divisi.",
+                "Macan Ketawan": "Bidang Eksekusi: Entrepreneur, Kontraktor, atau Perintis Usaha.",
+                "Lakuning Kembang": "Bidang Estetika: Desainer, Seniman, Humas, atau Kreatif.",
+                "Lakuning Angin": "Bidang Mobilitas: Travel, Logistik, Sales Lapangan, atau Transportasi.",
+                "Lakuning Bumi": "Bidang Aset: Properti, Pertanian, Peternakan, atau Konstruksi.",
+                "Lakuning Geni": "Bidang Ketegasan: Pengawas, Militer, atau Eksekutor Proyek.",
+                "Lakuning Banyu": "Bidang Fleksibel: Marketing, Negosiator, atau Keuangan.",
+                "Sanggar Waringin": "Bidang Pengayoman: Dokter, HRD, Yayasan Sosial, atau Guru.",
+                "Padangon Jagur": "Bidang Prinsip: Hakim, Auditor, atau Penegak Hukum.",
+                "Paripurna": "Bidang Strategis: Investor, Pemilik Bisnis, atau Konsultan Ahli."
+            };
+            let rekomen = "Manajemen Umum";
+            for (const k in dbRezeki) { if (data.k.includes(k)) rekomen = dbRezeki[k]; }
+            resContent.innerHTML = `
+                <span class="${labelStyle}">Arah Rezeki</span>
+                <p>Berdasarkan karakter energi weton, Anda cenderung bersinar di: <b>${rekomen}</b></p>
+                <p class="text-sm text-slate-400 mt-2">Kunci sukses Anda adalah mengenali ritme kerja yang sesuai dengan elemen alam Anda.</p>
+            `;
+        }
+        else if (tipe === 'dino') {
+            resTitle.innerText = "Rahasia Dino Rahayu: " + d.nama;
+            resContent.innerHTML = `
+                <span class="${labelStyle}">Hari Baik (Dino Apik)</span>
+                <p>Secara umum, hari baik Anda jatuh pada hari dengan Neptu <b>10, 13, atau 14</b>.</p>
+                <span class="${labelStyle} text-red-400">Hari Naas (Pengapesan)</span>
+                <p>Hindari membuat keputusan besar atau perjalanan jauh pada hari <b>${data.d}</b>. Gunakan hari ini untuk istirahat atau berdoa.</p>
+            `;
+        }
+        else if (tipe === 'siklus') {
+            resTitle.innerText = "Siklus Kehidupan: " + d.nama;
+
+            const tahunSekarang = new Date().getFullYear();
+            const usia = tahunSekarang - new Date(tglInput).getFullYear();
+            
+            // DATABASE PAL SRIGADING (Updated: Lebih Akurat/Umum)
+            // Matriks 6 tahunan (Total 72 tahun - 12 periode)
+            // Skala 1 (Apes/Mati) s/d 9 (Purna/Sugih)
+            const dbSiklusValues = {
+                7:  [2, 1, 2, 5, 2, 1, 5, 6, 2, 1, 5, 6], 
+                8:  [2, 1, 5, 6, 2, 1, 5, 6, 2, 1, 5, 6], 
+                9:  [1, 5, 6, 4, 1, 5, 6, 4, 1, 5, 6, 4], 
+                10: [1, 2, 5, 6, 1, 2, 5, 6, 1, 2, 5, 6], 
+                11: [5, 6, 4, 2, 5, 6, 4, 2, 5, 6, 4, 2], 
+                12: [5, 6, 4, 2, 5, 6, 4, 2, 5, 6, 4, 2], 
+                13: [4, 2, 1, 5, 4, 2, 1, 5, 4, 2, 1, 5], 
+                14: [2, 1, 5, 6, 2, 1, 5, 6, 2, 1, 5, 6], 
+                15: [2, 5, 6, 4, 1, 5, 6, 4, 1, 5, 6, 4], 
+                16: [5, 6, 4, 2, 5, 6, 4, 2, 5, 6, 4, 2], 
+                17: [2, 2, 1, 5, 4, 2, 1, 5, 4, 2, 1, 5], 
+                18: [6, 8, 9, 5, 6, 8, 9, 5, 6, 8, 9, 5] 
+            };
+
+            // Database Makna Angka (Skala 1-9)
+            const dbMakna = {
+                1: { t: "Prihatin", c: "text-red-500" },
+                2: { t: "Kurang", c: "text-orange-500" },
+                3: { t: "Cukup", c: "text-yellow-500" },
+                4: { t: "Baik", c: "text-lime-400" },
+                5: { t: "Kuat", c: "text-emerald-400" },
+                6: { t: "Tentram", c: "text-teal-400" },
+                7: { t: "Sugih", c: "text-cyan-400" },
+                8: { t: "Limpah", c: "text-indigo-400" },
+                9: { t: "Puncak", c: "text-amber-400" }
+            };
+
+            const polaUser = dbSiklusValues[d.neptu] || dbSiklusValues[12];
+            
+            // LOGIKA SARAN BERDASARKAN USIA (Kontekstual)
+            function getAdvice(score, age) {
+                // KATEGORI ANAK (0-12)
+                if (age <= 12) {
+                    if (score <= 3) return "Fokus pada kesehatan fisik si kecil. Berikan kasih sayang ekstra dan nutrisi yang baik. Jangan terlalu ditekan dengan pelajaran berat.";
+                    return "Potensi kecerdasan emas. Dukung minat bakatnya, namun tetap ajarkan kerendahan hati sejak dini.";
+                }
+                // KATEGORI REMAJA (13-24)
+                if (age <= 24) {
+                    if (score <= 3) return "Masa pencarian jati diri yang menantang. Fokuslah pada pendidikan/belajar skill, hindari pergaulan yang boros atau berisiko.";
+                    return "Masa muda yang cemerlang. Gunakan energi ini untuk berprestasi di sekolah/kampus dan membangun jaringan pertemanan positif.";
+                }
+                // KATEGORI DEWASA PRODUKTIF (25-54)
+                if (age <= 54) {
+                    if (score <= 3) return "Fase 'Ujian Kawah Candradimuka'. Kurangi spekulasi bisnis, fokus berhemat, lunasi hutang, dan perbaiki ibadah. Ini waktu menanam, bukan memanen.";
+                    return "Fase 'Gaspol' (Panen Raya). Momentum emas untuk ekspansi karir, investasi aset (tanah/emas), dan memperluas pengaruh. Jangan lupa sedekah.";
+                }
+                // KATEGORI SEPUH (>54)
+                if (score <= 3) return "Masa untuk istirahat. Hindari pikiran berat soal duniawi. Fokus pada kesehatan, momong cucu, dan mendekatkan diri pada Tuhan.";
+                return "Menjadi sesepuh yang dihormati (Tuah). Nikmati masa tua dengan berbagi ilmu bijak kepada anak cucu dan menjaga ketenangan batin.";
+            }
+
+            let gridHTML = "";
+            let skorSaatIni = 0;
+            let indexSaatIni = 0;
+
+            // Loop 12 periode (0 s.d 72 tahun)
+            for (let i = 0; i < 12; i++) {
+                const startAge = i * 6;
+                const endAge = (i + 1) * 6;
+                const skor = polaUser[i];
+                const isCurrent = (usia >= startAge && usia < endAge) || (usia >= 72 && i === 11);
+                
+                if (isCurrent) {
+                    skorSaatIni = skor;
+                    indexSaatIni = i;
+                }
+
+                gridHTML += `
+                    <div class="flex flex-col items-center p-2 rounded-xl border ${isCurrent ? 'bg-amber-500/20 border-amber-500 ring-1 ring-amber-500' : 'bg-slate-800/50 border-slate-700'}">
+                        <span class="text-[10px] text-slate-400 mb-1">${startAge}-${endAge}</span>
+                        <span class="text-lg font-bold ${dbMakna[skor].c}">${skor}</span>
+                    </div>
+                `;
+            }
+
+            const detailNow = dbMakna[skorSaatIni];
+            const nextIndex = (indexSaatIni + 1) % 12;
+            const nextSkor = polaUser[nextIndex];
+            const trend = nextSkor > skorSaatIni ? "Naik" : (nextSkor < skorSaatIni ? "Turun" : "Stabil");
+            const saranKontekstual = getAdvice(skorSaatIni, usia);
+
+            resContent.innerHTML = `
+                <span class="${labelStyle}">Peta Jalan Hidup (Metode Pal Srigading)</span>
+                <p class="text-xs text-slate-400 mb-3">Siklus 6 tahunan. Angka 1 (Sulit) s/d 9 (Jaya).</p>
+                
+                <div class="grid grid-cols-6 gap-2 mb-6">
+                    ${gridHTML}
+                </div>
+
+                <div class="bg-slate-800/80 p-5 rounded-2xl border-l-4 border-amber-500 shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-white/5 px-3 py-1 rounded-bl-xl text-xs font-bold text-amber-400">
+                        Usia ${usia} Tahun
+                    </div>
+                    <h4 class="text-slate-300 font-bold text-sm uppercase mb-1">Fase Anda Saat Ini</h4>
+                    <p class="text-2xl font-serif font-bold text-white mb-2">${detailNow.t} (Nilai ${skorSaatIni})</p>
+                    
+                    <div class="mt-3 text-sm text-slate-200 leading-relaxed border-t border-white/10 pt-3">
+                        <strong class="text-amber-400">💡 Saran Kehidupan:</strong><br>
+                        ${saranKontekstual}
+                    </div>
+                    
+                    <div class="mt-4 text-xs text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line"></i> Prediksi 6 Tahun ke depan: <span class="text-white font-bold">${trend} ke angka ${nextSkor}</span>
+                    </div>
+                </div>
+            `;
+        }
+        resBox.classList.remove('hidden');
+        resBox.scrollIntoView({behavior: 'smooth'});
+    }
+
+    function shareGlobal() {
+        const text = encodeURIComponent(document.getElementById('res-content').innerText.substring(0, 500) + "...\n\nCek selengkapnya di Weton Analytica ✨");
+        window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+</script>
+</body>
+</html>

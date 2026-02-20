@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes MBTI | Personality Hub</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        lavender: '#E0C3FC',
+                        softrose: '#FFDEE9',
+                        cyan: '#B5FFFC',
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        /* Chart Colors Variables */
+        :root {
+            --c-E: #10b981; --c-I: #3b82f6;
+            --c-S: #f59e0b; --c-N: #8b5cf6;
+            --c-T: #ef4444; --c-F: #ec4899;
+            --c-J: #6366f1; --c-P: #14b8a6;
+        }
+
+        /* Selected State for Auto-Next Visual Feedback */
+        .option-selected {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #065f46 !important;
+            box-shadow: 0 0 0 2px #10b981 !important;
+            font-weight: 700 !important;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen relative overflow-x-hidden selection:bg-emerald-500 selection:text-white pb-20">
+
+    <!-- AURORA BACKGROUND BLOBS -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-lavender rounded-full mix-blend-multiply filter blur-[80px] opacity-70 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-softrose rounded-full mix-blend-multiply filter blur-[80px] opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-cyan rounded-full mix-blend-multiply filter blur-[80px] opacity-70 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- HOME BUTTON -->
+    <a href="index.html" class="fixed top-6 left-6 z-50 flex items-center justify-center w-12 h-12 bg-white/80 backdrop-blur-md border border-white rounded-full shadow-lg hover:scale-110 transition-transform duration-300 group">
+        <i class="fa-solid fa-house text-slate-600 group-hover:text-emerald-600"></i>
+    </a>
+
+    <div class="container mx-auto px-4 pt-20 max-w-3xl">
+        
+        <!-- INTRO SECTION -->
+        <div id="intro" class="bg-white/70 backdrop-blur-md border border-white/60 rounded-[40px] p-8 md:p-12 shadow-2xl shadow-emerald-100/50 text-center animate-fade-in">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg shadow-emerald-500/30 mb-6">
+                <i class="fa-solid fa-dna text-white text-4xl"></i>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+                Analisis 16 Kepribadian MBTI
+            </h1>
+            <p class="font-sans text-slate-500 text-lg leading-relaxed mb-8">
+                Myers-Briggs Type Indicator (MBTI) adalah tes kepribadian populer yang digunakan untuk mengenali potensi, kekuatan, serta preferensi seseorang dalam berinteraksi, mengambil keputusan, dan melihat dunia. Dikembangkan oleh Isabel Myers dan Katherine Briggs berdasarkan teori Carl Jung, MBTI mengklasifikasikan kepribadian menjadi 16 tipe berbeda berdasarkan empat dimensi utama
+            </p>
+
+            <!-- 4 Dimensions Grid (Penjelasan Lengkap) -->
+            <div class="space-y-4 mb-10 text-left">
+                <!-- E vs I -->
+                <div class="bg-white/60 p-5 rounded-2xl border border-white/50 hover:bg-white/80 transition-colors">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-indigo-100 rounded-lg text-indigo-600"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="font-bold text-slate-800">Energi & Interaksi</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><strong class="text-indigo-600">Extravert (E):</strong> Mendapat energi dari interaksi sosial dan dunia luar.</div>
+                        <div><strong class="text-indigo-600">Introvert (I):</strong> Mendapat energi dari ketenangan dan refleksi diri.</div>
+                    </div>
+                </div>
+
+                <!-- S vs N -->
+                <div class="bg-white/60 p-5 rounded-2xl border border-white/50 hover:bg-white/80 transition-colors">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-teal-100 rounded-lg text-teal-600"><i class="fa-solid fa-eye"></i></div>
+                        <h3 class="font-bold text-slate-800">Cara Memproses Informasi</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><strong class="text-teal-600">Sensing (S):</strong> Fokus pada fakta nyata, detail, dan pengalaman saat ini.</div>
+                        <div><strong class="text-teal-600">Intuition (N):</strong> Fokus pada ide abstrak, pola, dan kemungkinan masa depan.</div>
+                    </div>
+                </div>
+
+                <!-- T vs F -->
+                <div class="bg-white/60 p-5 rounded-2xl border border-white/50 hover:bg-white/80 transition-colors">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-amber-100 rounded-lg text-amber-600"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3 class="font-bold text-slate-800">Pengambilan Keputusan</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><strong class="text-amber-600">Thinking (T):</strong> Mengutamakan logika, objektivitas, dan kebenaran.</div>
+                        <div><strong class="text-amber-600">Feeling (F):</strong> Mengutamakan harmoni, empati, dan perasaan orang lain.</div>
+                    </div>
+                </div>
+
+                <!-- J vs P -->
+                <div class="bg-white/60 p-5 rounded-2xl border border-white/50 hover:bg-white/80 transition-colors">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-purple-100 rounded-lg text-purple-600"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="font-bold text-slate-800">Gaya Hidup</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><strong class="text-purple-600">Judging (J):</strong> Terstruktur, terencana, dan menyukai kepastian.</div>
+                        <div><strong class="text-purple-600">Perceiving (P):</strong> Fleksibel, spontan, dan terbuka pada perubahan.</div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="startTest()" class="w-full py-4 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-lg shadow-xl shadow-emerald-500/30 hover:scale-[1.02] hover:shadow-2xl transition-all duration-300">
+                Mulai Analisis Mendalam
+            </button>
+
+            <!-- Library Section -->
+            <div class="mt-16 pt-10 border-t border-slate-200/60 text-left">
+                <h3 class="font-serif text-2xl font-bold text-slate-800 mb-2">🔍 Ensiklopedia Kepribadian</h3>
+                <p class="text-sm text-slate-500 mb-6">Pelajari karakter orang-orang di sekitarmu:</p>
+                
+                <div class="relative">
+                    <select id="lib-select" onchange="checkType()" class="w-full p-4 bg-white border border-slate-200 rounded-2xl appearance-none font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-sm">
+                        <option value="" disabled selected>-- Pilih Tipe Kepribadian --</option>
+                        <option value="ISTJ">ISTJ - The Logistician (Ahli Logistik)</option>
+                        <option value="ISFJ">ISFJ - The Defender (Pelindung)</option>
+                        <option value="INFJ">INFJ - The Advocate (Penasehat)</option>
+                        <option value="INTJ">INTJ - The Architect (Arsitek)</option>
+                        <option value="ISTP">ISTP - The Virtuoso (Pengrajin)</option>
+                        <option value="ISFP">ISFP - The Adventurer (Petualang)</option>
+                        <option value="INFP">INFP - The Mediator (Mediator)</option>
+                        <option value="INTP">INTP - The Logician (Pemikir)</option>
+                        <option value="ESTP">ESTP - The Entrepreneur (Pengusaha)</option>
+                        <option value="ESFP">ESFP - The Entertainer (Penghibur)</option>
+                        <option value="ENFP">ENFP - The Campaigner (Juru Kampanye)</option>
+                        <option value="ENTP">ENTP - The Debater (Pendebat)</option>
+                        <option value="ESTJ">ESTJ - The Executive (Eksekutif)</option>
+                        <option value="ESFJ">ESFJ - The Consul (Pengasuh)</option>
+                        <option value="ENFJ">ENFJ - The Protagonist (Protagonis)</option>
+                        <option value="ENTJ">ENTJ - The Commander (Komandan)</option>
+                    </select>
+                    <div class="absolute right-5 top-1/2 transform -translate-y-1/2 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div id="lib-result" class="hidden mt-6 bg-white border border-slate-100 p-8 rounded-3xl shadow-lg animate-fade-in">
+                    <!-- Library Content Injected Here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div id="quiz" class="hidden bg-white/70 backdrop-blur-md border border-white/60 rounded-[40px] p-8 md:p-12 shadow-2xl shadow-emerald-100/50 animate-fade-in">
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 rounded-full h-3 mb-6 overflow-hidden">
+                <div id="bar" class="bg-gradient-to-r from-emerald-400 to-teal-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-xs font-bold tracking-widest text-slate-400 uppercase">Skenario <span id="q-num">1</span> / <span id="q-total">12</span></span>
+                <span class="bg-emerald-100 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full">Psychology Test</span>
+            </div>
+
+            <h2 id="q-text" class="font-serif text-2xl md:text-3xl font-bold text-slate-800 mb-8 leading-snug min-h-[80px]">
+                Pertanyaan...
+            </h2>
+
+            <div id="opts" class="space-y-4 mb-10">
+                <!-- Options injected via JS -->
+            </div>
+
+            <div class="flex justify-start">
+                <button id="btn-back" onclick="prevQ()" class="px-8 py-3 rounded-full bg-white border border-slate-200 text-slate-500 font-bold hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT SECTION -->
+        <div id="result" class="hidden bg-white/80 backdrop-blur-xl border border-white/60 rounded-[40px] p-8 md:p-12 shadow-2xl shadow-emerald-100/50 animate-fade-in text-center">
+            
+            <div class="mb-10">
+                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Blueprint Kepribadian Kamu</p>
+                <h1 id="r-type" class="font-serif text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 mb-2 tracking-tighter">XXXX</h1>
+                <h3 id="r-name" class="font-sans text-2xl font-bold text-slate-800">The Role Name</h3>
+            </div>
+
+            <!-- Charts -->
+            <div class="bg-white/60 rounded-3xl p-6 mb-10 border border-white/50 shadow-sm">
+                <div class="space-y-5">
+                    <!-- E vs I -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">
+                            <span>Extrovert</span><span>Introvert</span>
+                        </div>
+                        <div class="h-4 bg-slate-200 rounded-full overflow-hidden flex relative">
+                            <div id="bar-e" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-E);"></div>
+                            <div id="bar-i" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-I);"></div>
+                        </div>
+                    </div>
+                    <!-- S vs N -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">
+                            <span>Sensing</span><span>Intuition</span>
+                        </div>
+                        <div class="h-4 bg-slate-200 rounded-full overflow-hidden flex relative">
+                            <div id="bar-s" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-S);"></div>
+                            <div id="bar-n" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-N);"></div>
+                        </div>
+                    </div>
+                    <!-- T vs F -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">
+                            <span>Thinking</span><span>Feeling</span>
+                        </div>
+                        <div class="h-4 bg-slate-200 rounded-full overflow-hidden flex relative">
+                            <div id="bar-t" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-T);"></div>
+                            <div id="bar-f" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-F);"></div>
+                        </div>
+                    </div>
+                    <!-- J vs P -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">
+                            <span>Judging</span><span>Perceiving</span>
+                        </div>
+                        <div class="h-4 bg-slate-200 rounded-full overflow-hidden flex relative">
+                            <div id="bar-j" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-J);"></div>
+                            <div id="bar-p" class="h-full flex items-center justify-center text-[9px] text-white font-bold transition-all" style="background: var(--c-P);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mb-8">
+                <!-- Kekuatan -->
+                <div class="bg-emerald-50/80 border border-emerald-100 p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-serif text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-emerald-500"></i> Kekuatan Utama
+                    </h4>
+                    <ul id="list-str" class="text-sm text-slate-700 space-y-3 list-none"></ul>
+                </div>
+                
+                <!-- Kelemahan -->
+                <div class="bg-rose-50/80 border border-rose-100 p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-serif text-xl font-bold text-rose-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Blind Spot
+                    </h4>
+                    <ul id="list-weak" class="text-sm text-slate-700 space-y-3 list-none"></ul>
+                </div>
+            </div>
+
+            <!-- Development Section -->
+            <div class="bg-violet-50/80 border border-violet-100 p-8 rounded-3xl text-left mb-8 shadow-sm hover:shadow-md transition-shadow">
+                <h4 class="font-serif text-xl font-bold text-violet-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-seedling text-violet-500"></i> Saran Pengembangan Diri
+                </h4>
+                <ul id="list-dev" class="text-sm text-slate-700 space-y-3 list-none"></ul>
+            </div>
+
+            <!-- Career Section -->
+            <div class="bg-blue-50/80 border border-blue-100 p-8 rounded-3xl text-left mb-8 shadow-sm">
+                <h4 class="font-serif text-xl font-bold text-blue-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-blue-500"></i> Rekomendasi Karir
+                </h4>
+                <p class="text-sm text-slate-500 mb-4">Profesi di mana tipe kepribadianmu cenderung berkembang pesat dan merasa terpenuhi:</p>
+                <div id="list-job" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Partner Section -->
+            <div class="bg-amber-50/80 border border-amber-100 p-6 rounded-3xl mb-10 shadow-sm">
+                <h4 class="font-serif font-bold text-amber-800 mb-2 text-center text-lg">
+                    <i class="fa-solid fa-heart text-amber-500 mr-2"></i>Kecocokan Hubungan
+                </h4>
+                <div id="r-partner" class="text-center font-bold text-slate-700 text-lg"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-4">
+                <button onclick="shareToWA()" class="w-full py-4 rounded-full bg-[#25D366] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Share Hasil Lengkap
+                </button>
+                
+                <button onclick="location.reload()" class="w-full py-4 rounded-full bg-white border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-all">
+                    Tes Ulang
+                </button>
+            </div>
+
+            <!-- Library Section (Footer) -->
+            <div class="mt-16 pt-10 border-t border-slate-200/60 text-left">
+                <h3 class="font-serif text-2xl font-bold text-slate-800 mb-2">🔍 Ensiklopedia Kepribadian</h3>
+                <p class="text-sm text-slate-500 mb-6">Pelajari karakter orang-orang di sekitarmu:</p>
+                
+                <div class="relative">
+                    <select id="lib-select-footer" onchange="checkTypeFooter()" class="w-full p-4 bg-white border border-slate-200 rounded-2xl appearance-none font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-sm">
+                        <option value="" disabled selected>-- Pilih Tipe Kepribadian --</option>
+                        <option value="ISTJ">ISTJ - Ahli Logistik</option>
+                        <option value="ISFJ">ISFJ - Pelindung</option>
+                        <option value="INFJ">INFJ - Penasehat</option>
+                        <option value="INTJ">INTJ - Arsitek</option>
+                        <option value="ISTP">ISTP - Pengrajin</option>
+                        <option value="ISFP">ISFP - Petualang</option>
+                        <option value="INFP">INFP - Mediator</option>
+                        <option value="INTP">INTP - Pemikir</option>
+                        <option value="ESTP">ESTP - Pengusaha</option>
+                        <option value="ESFP">ESFP - Penghibur</option>
+                        <option value="ENFP">ENFP - Juru Kampanye</option>
+                        <option value="ENTP">ENTP - Pendebat</option>
+                        <option value="ESTJ">ESTJ - Eksekutif</option>
+                        <option value="ESFJ">ESFJ - Pengasuh</option>
+                        <option value="ENFJ">ENFJ - Protagonis</option>
+                        <option value="ENTJ">ENTJ - Komandan</option>
+                    </select>
+                    <div class="absolute right-5 top-1/2 transform -translate-y-1/2 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div id="lib-result-footer" class="hidden mt-6 bg-white border border-slate-100 p-8 rounded-3xl shadow-lg animate-fade-in">
+                    <!-- Library Content -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // DATA PERTANYAAN (Detail, Panjang, Mudah Dipahami)
+        const questions = [
+            { t: "Setelah menjalani minggu kerja yang sangat padat dan melelahkan, skenario mana yang paling ideal bagimu untuk memulihkan energi di akhir pekan?", d: "EI", opts: [{t: "Pergi keluar bertemu teman-teman, menonton konser, atau makan malam bersama. Interaksi sosial membuatku bersemangat kembali.", v:"E"}, {t: "Menghabiskan waktu sendirian di rumah, membaca buku, main game, atau tidur. Aku butuh ketenangan total untuk recharge.", v:"I"}] },
+            { t: "Bayangkan kamu sedang berada di sebuah pesta atau acara networking di mana kamu tidak mengenal banyak orang. Apa yang biasanya kamu lakukan?", d: "EI", opts: [{t: "Aku akan aktif berkeliling, menyapa orang baru, dan mencoba memulai percakapan dengan siapa saja.", v:"E"}, {t: "Aku cenderung diam, menunggu orang lain menyapaku, atau hanya mengobrol dengan satu-dua orang yang sudah kukenal.", v:"I"}] },
+            { t: "Ketika sedang bekerja atau belajar, kondisi lingkungan seperti apa yang membuatmu paling produktif?", d: "EI", opts: [{t: "Lingkungan yang dinamis, ada diskusi, brainstroming, dan suara aktivitas di sekitar.", v:"E"}, {t: "Lingkungan yang hening, privat, dan minim gangguan agar aku bisa fokus mendalam.", v:"I"}] },
+            { t: "Jika kamu diminta untuk mempelajari sebuah teknologi atau skill baru (misalnya coding atau desain), pendekatan mana yang lebih kamu sukai?", d: "SN", opts: [{t: "Berikan aku contoh nyata, tutorial langkah demi langkah, dan praktek langsung. Aku suka hal yang konkret.", v:"S"}, {t: "Jelaskan dulu konsep besarnya, filosofinya, dan apa potensinya di masa depan. Aku suka memahami gambaran besarnya dulu.", v:"N"}] },
+            { t: "Dalam percakapan sehari-hari, kamu lebih sering merasa bosan jika lawan bicaramu membahas...", d: "SN", opts: [{t: "Teori-teori abstrak, pengandaian yang tidak nyata, atau hal-hal yang terlalu berandai-andai.", v:"S"}, {t: "Detail kejadian sehari-hari yang sepele, gosip tetangga, atau fakta-fakta kecil yang tidak ada makna dalamnya.", v:"N"}] },
+            { t: "Ketika merencanakan masa depan, fokus utamamu biasanya tertuju pada...", d: "SN", opts: [{t: "Apa yang bisa kucapai dalam 1-2 bulan ke depan (jangka pendek & realistis).", v:"S"}, {t: "Visi besarku dalam 5-10 tahun ke depan (jangka panjang & inspiratif).", v:"N"}] },
+            { t: "Seorang teman datang padamu menceritakan masalah hidupnya yang sebenarnya terjadi akibat kesalahannya sendiri. Respon naturalmu adalah...", d: "TF", opts: [{t: "Menganalisis di mana letak kesalahannya dan memberikan solusi logis agar tidak terulang, meski mungkin terdengar 'dingin'.", v:"T"}, {t: "Memberikan dukungan emosional, memvalidasi perasaannya, dan mendengarkan keluh kesahnya dulu tanpa menghakimi.", v:"F"}] },
+            { t: "Jika kamu harus memecat seorang karyawan yang berkinerja buruk tapi sangat baik hati dan punya tanggungan keluarga, apa yang menjadi pertimbangan utamamu?", d: "TF", opts: [{t: "Kinerja adalah kinerja. Demi kebaikan perusahaan dan keadilan bagi karyawan lain yang rajin, aku harus tegas.", v:"T"}, {t: "Sangat berat. Aku akan memikirkan dampaknya bagi keluarganya dan mungkin mencari cara lain sebelum memecat.", v:"F"}] },
+            { t: "Apa pujian yang lebih membuatmu merasa bangga dan dihargai?", d: "TF", opts: [{t: "'Kamu sangat cerdas, kompeten, dan solusimu sangat efektif.'", v:"T"}, {t: "'Kamu sangat pengertian, tulus, dan kehadiranmu membuat suasana nyaman.'", v:"F"}] },
+            { t: "Bagaimana caramu menangani tugas atau proyek dengan deadline 2 minggu lagi?", d: "JP", opts: [{t: "Aku membuat jadwal harian, mencicilnya sedikit demi sedikit agar selesai sebelum deadline.", v:"J"}, {t: "Aku santai dulu di awal. Biasanya ide terbaik dan energi kerjaku baru muncul saat deadline sudah dekat (The Power of Kepepet).", v:"P"}] },
+            { t: "Kamu sedang liburan. Tiba-tiba ada perubahan rencana mendadak (misal: tempat wisata tutup). Reaksimu?", d: "JP", opts: [{t: "Agak kesal dan stres karena merusak itinerary yang sudah kusun rapi.", v:"J"}, {t: "Santai saja, aku malah senang karena bisa eksplorasi tempat lain yang tidak terduga.", v:"P"}] },
+            { t: "Melihat meja kerja atau kamarmu saat ini, kondisinya lebih mirip...", d: "JP", opts: [{t: "Terorganisir. Segala sesuatu punya tempatnya sendiri dan aku risih kalau berantakan.", v:"J"}, {t: "Berantakan artistik. Banyak barang berserakan tapi aku tahu persis di mana letak barang yang kucari.", v:"P"}] }
+        ];
+
+        // DATABASE LENGKAP
+        const db = {
+            "ISTJ": { 
+                name: "The Logistician (Ahli Logistik)", 
+                str: [
+                    "<strong>Integritas & Keandalan:</strong> Kamu adalah definisi dari 'kata sesuai perbuatan'. Jika kamu berjanji, kamu akan memenuhinya apa pun yang terjadi.",
+                    "<strong>Manajemen Detail:</strong> Matamu sangat tajam terhadap fakta, data, dan ketidaksesuaian. Kamu jarang melakukan kesalahan ceroboh.",
+                    "<strong>Kestabilan Emosi:</strong> Di saat krisis, kamu tetap tenang, logis, dan fokus pada solusi praktis, menjadi tiang sandaran bagi tim."
+                ], 
+                weak: [
+                    "<strong>Resistensi Perubahan:</strong> Kamu cenderung kaku dan merasa tidak nyaman jika aturan atau metode yang sudah mapan diubah tiba-tiba.",
+                    "<strong>Terlalu Jujur (Blunt):</strong> Fokusmu pada fakta seringkali membuatmu lupa menjaga perasaan orang lain, dianggap dingin atau tidak peka.",
+                    "<strong>Menyalahkan Diri Sendiri:</strong> Kamu mengambil tanggung jawab terlalu serius, sehingga beban kegagalan tim sering kamu pikul sendiri."
+                ], 
+                dev: [
+                    "Latih fleksibilitas dengan mencoba satu hal baru setiap minggu.",
+                    "Belajar memvalidasi perasaan orang lain sebelum memberikan solusi logis.",
+                    "Delegasikan tugas, jangan memikul semua beban sendirian."
+                ], 
+                job: "Auditor Keuangan, Hakim, Programmer Backend, Dokter Bedah, Manajer Operasional, Akuntan, Polisi, Analis Data, Insinyur Sipil, Pustakawan.", 
+                partner: "ESFP atau ESTP" 
+            },
+
+            "ISFJ": { 
+                name: "The Defender (Pelindung)", 
+                str: [
+                    "<strong>Ingatan Personal:</strong> Kamu mengingat detail kecil tentang orang lain (ulang tahun, makanan favorit) yang membuat mereka merasa sangat dihargai.",
+                    "<strong>Etos Kerja Tinggi:</strong> Kamu bekerja keras di balik layar tanpa menuntut pengakuan, asalkan pekerjaan selesai dengan sempurna.",
+                    "<strong>Loyalitas Tanpa Syarat:</strong> Kamu sangat setia pada tradisi, keluarga, dan organisasi tempatmu bernaung."
+                ], 
+                weak: [
+                    "<strong>Mengabaikan Kebutuhan Diri:</strong> Kamu terlalu sibuk mengurus orang lain (People Pleaser) sampai lupa makan atau istirahat.",
+                    "<strong>Menghindari Konflik:</strong> Kamu cenderung memendam masalah demi menjaga 'kedamaian', yang akhirnya meledak menjadi stres.",
+                    "<strong>Sulit Menerima Perubahan:</strong> Kamu merasa cemas jika rutinitas harianmu terganggu atau dipaksa beradaptasi cepat."
+                ], 
+                dev: [
+                    "Belajar berkata 'TIDAK' tanpa merasa bersalah.",
+                    "Ekspresikan ketidaksukaanmu secara asertif, jangan dipendam.",
+                    "Terima bantuan orang lain, kamu tidak harus jadi pahlawan sendirian."
+                ], 
+                job: "HRD Spesialis, Guru SD/TK, Perawat, Konselor, Administrasi Medis, Pekerja Sosial, Desainer Interior, Customer Service, Apoteker, Event Planner.", 
+                partner: "ESFP atau ESTP" 
+            },
+
+            "INFJ": { 
+                name: "The Advocate (Penasehat)", 
+                str: [
+                    "<strong>Intuisi Tajam (X-Ray Vision):</strong> Kamu bisa membaca niat tersembunyi orang lain dan memprediksi pola masa depan dengan akurasi menakutkan.",
+                    "<strong>Empati Mendalam:</strong> Kamu tidak hanya memahami, tapi bisa 'merasakan' emosi orang lain, membuatmu menjadi pendengar yang luar biasa.",
+                    "<strong>Visioner & Idealis:</strong> Kamu tidak puas dengan status quo dan selalu mencari cara untuk membuat dunia menjadi tempat yang lebih baik."
+                ], 
+                weak: [
+                    "<strong>Perfeksionisme Akut:</strong> Kamu jarang puas dengan hasil kerjamu sendiri, selalu merasa bisa lebih baik lagi.",
+                    "<strong>Mudah Burnout:</strong> Karena menyerap emosi orang lain, energimu cepat habis jika tidak memiliki waktu sendiri (me-time).",
+                    "<strong>Sangat Tertutup:</strong> Kamu sulit membuka diri sepenuhnya, membuat orang lain merasa ada jarak meski sudah kenal lama."
+                ], 
+                dev: [
+                    "Latih 'Grounding' untuk hidup di masa kini, bukan cuma di masa depan.",
+                    "Jangan menganggap kritik pada karyamu sebagai serangan pribadi.",
+                    "Tetapkan batasan emosional agar tidak lelah mengurusi masalah orang lain."
+                ], 
+                job: "Psikolog Klinis, Penulis Novel, UX Researcher, Strategist Organisasi, Konselor, Aktivis HAM, Dosen, Seniman, Editor, Life Coach.", 
+                partner: "ENFP atau ENTP" 
+            },
+
+            "INTJ": { 
+                name: "The Architect (Arsitek)", 
+                str: [
+                    "<strong>Pemikir Strategis:</strong> Hidup bagimu adalah papan catur. Kamu selalu memiliki Rencana A, B, hingga Z untuk setiap skenario.",
+                    "<strong>Independen & Tegas:</strong> Kamu tidak butuh validasi orang lain untuk bertindak. Jika logikanya masuk akal, kamu akan jalan terus.",
+                    "<strong>Haus Pengetahuan:</strong> Kamu adalah pembelajar seumur hidup yang selalu ingin mengoptimalkan sistem dan diri sendiri."
+                ], 
+                weak: [
+                    "<strong>Arogansi Intelektual:</strong> Kamu cenderung tidak sabar menghadapi orang yang kamu anggap lambat atau tidak logis.",
+                    "<strong>Over-Thinking:</strong> Terlalu lama menganalisis (Analysis Paralysis) hingga terkadang kehilangan momentum untuk bertindak.",
+                    "<strong>Kurang Peka Sosial:</strong> Kamu sering mengabaikan ritual sosial (basa-basi) yang kamu anggap tidak efisien, padahal itu penting untuk relasi."
+                ], 
+                dev: [
+                    "Hargai emosi sebagai data valid dalam interaksi manusia.",
+                    "Belajar menyederhanakan ide kompleks agar dimengerti orang awam.",
+                    "Terkadang 'Done is better than perfect'. Eksekusi lebih penting dari rencana sempurna."
+                ], 
+                job: "Software Architect, Data Scientist, Project Manager, Investment Banker, Ahli Strategi, Neurologist, Hakim, Insinyur, Penulis Teknis, Entrepreneur.", 
+                partner: "ENFP atau ENTP" 
+            },
+
+            "ISTP": { 
+                name: "The Virtuoso (Pengrajin)", 
+                str: [
+                    "<strong>Problem Solver Krisis:</strong> Saat orang lain panik, kamu justru menjadi paling tenang dan rasional untuk memperbaiki keadaan.",
+                    "<strong>Kecerdasan Mekanikal:</strong> Kamu belajar dengan mempraktikkan. Sangat jago memahami cara kerja alat, coding, atau sistem fisik.",
+                    "<strong>Efisien & Praktis:</strong> Kamu tidak suka membuang energi untuk hal yang tidak perlu. Kamu mencari rute tercepat menuju solusi."
+                ], 
+                weak: [
+                    "<strong>Sulit Ditebak & Tertutup:</strong> Kamu butuh banyak ruang pribadi. Hari ini ramah, besok bisa tiba-tiba dingin.",
+                    "<strong>Cepat Bosan:</strong> Kamu menyukai tantangan baru, tapi sering kesulitan menyelesaikan proyek jangka panjang yang monoton.",
+                    "<strong>Pengambil Risiko Tinggi:</strong> Terkadang kamu bertindak impulsif demi adrenalin tanpa memikirkan konsekuensi jangka panjang."
+                ], 
+                dev: [
+                    "Latih komitmen untuk menyelesaikan apa yang sudah dimulai.",
+                    "Belajar mengkomunikasikan perasaanmu, orang lain bukan cenayang.",
+                    "Pikirkan dampak tindakanmu 5 tahun ke depan sebelum mengambil risiko."
+                ], 
+                job: "Pilot, Insinyur Mesin, Atlet E-Sport, Forensik Digital, Developer Game, Mekanik, Ahli Logistik, Polisi, Paramedis, Analis Sistem.", 
+                partner: "ESFJ atau ESTJ" 
+            },
+
+            "ISFP": { 
+                name: "The Adventurer (Petualang)", 
+                str: [
+                    "<strong>Estetika & Kreativitas:</strong> Kamu memiliki mata alami untuk keindahan, desain, dan ekspresi diri yang unik.",
+                    "<strong>Pikiran Terbuka (Open Minded):</strong> Kamu sangat toleran, tidak suka menghakimi, dan membiarkan orang lain menjadi dirinya sendiri.",
+                    "<strong>Observan & Peka:</strong> Kamu sangat sadar akan lingkungan fisikmu, perubahan nada suara, dan detail visual yang dilewatkan orang lain."
+                ], 
+                weak: [
+                    "<strong>Sangat Sensitif:</strong> Kritik yang membangun seringkali kamu anggap sebagai serangan pribadi yang menyakitkan.",
+                    "<strong>Kurang Perencanaan:</strong> Kamu hidup untuk saat ini (YOLO), sehingga sering kesulitan menabung atau merencanakan masa depan.",
+                    "<strong>Kompetitif Diam-diam:</strong> Kamu bisa merasa sangat insecure jika melihat karya orang lain lebih baik darimu."
+                ], 
+                dev: [
+                    "Buat jadwal harian sederhana untuk menjaga produktivitas.",
+                    "Jangan lari dari konflik, belajarlah menghadapinya dengan kepala dingin.",
+                    "Lihat gambaran besar, jangan terjebak pada detail emosi saat ini."
+                ], 
+                job: "Desainer Grafis, Chef, Videographer, Fashion Stylist, Dokter Hewan, Seniman Tato, Fotografer, Terapis Okupasi, Florist, Musisi.", 
+                partner: "ESFJ atau ESTJ" 
+            },
+
+            "INFP": { 
+                name: "The Mediator (Mediator)", 
+                str: [
+                    "<strong>Otentik & Bermakna:</strong> Kamu tidak termotivasi oleh uang atau status, melainkan oleh nilai dan makna dari apa yang kamu kerjakan.",
+                    "<strong>Kreativitas Sastra:</strong> Kamu memiliki bakat alami dalam merangkai kata, metafora, dan cerita yang menyentuh hati.",
+                    "<strong>Empati Penyembuh:</strong> Kehadiranmu yang tenang dan tidak menghakimi membuat orang lain merasa aman untuk curhat."
+                ], 
+                weak: [
+                    "<strong>Terlalu Idealis:</strong> Kamu sering kecewa karena realita dunia kerja atau asmara tidak seindah novel yang kamu baca.",
+                    "<strong>Sulit Fokus pada Data:</strong> Kamu benci mengurusi detail administratif, angka, atau birokrasi yang kaku.",
+                    "<strong>Mengisolasi Diri:</strong> Saat stres, kamu memutuskan kontak dengan dunia luar, yang justru memperburuk keadaan mentalmu."
+                ], 
+                dev: [
+                    "Ubah mimpimu menjadi To-Do List konkret. Jangan cuma dikhayalkan.",
+                    "Terimalah bahwa dunia tidak sempurna, agar kamu tidak terus kecewa.",
+                    "Belajar menerima kritik objektif sebagai bahan bakar untuk berkembang."
+                ], 
+                job: "Content Writer, Psikolog, Aktivis Sosial, Seniman Digital, UX Writer, Penerjemah, Konselor Karir, Jurnalis, Editor Film, Rohaniwan.", 
+                partner: "ENFJ atau ENTJ" 
+            },
+
+            "INTP": { 
+                name: "The Logician (Pemikir)", 
+                str: [
+                    "<strong>Inovator Abstrak:</strong> Otakmu penuh dengan ide-ide orisinal yang belum terpikirkan orang lain. Kamu melihat pola di dalam kekacauan.",
+                    "<strong>Objektif & Analitis:</strong> Kamu menilai sesuatu berdasarkan kebenaran logis murni, tidak bias oleh emosi atau siapa yang bicara.",
+                    "<strong>Pembelajar Mandiri:</strong> Kamu bisa menguasai skill sulit (seperti bahasa pemrograman baru) hanya dengan membaca dokumentasi sendiri."
+                ], 
+                weak: [
+                    "<strong>Sering Melamun:</strong> Saking asyiknya dengan teori di kepala, kamu sering lupa hal praktis seperti makan atau janji temu.",
+                    "<strong>Procrastination (Menunda):</strong> Kamu suka menunda eksekusi karena sibuk mencari 'cara paling sempurna' atau riset berlebihan.",
+                    "<strong>Ketidakpekaan Emosi:</strong> Kamu sering bingung dan canggung saat harus menghadapi orang yang menangis atau emosional."
+                ], 
+                dev: [
+                    "Ide brilian tidak ada harganya tanpa eksekusi. Just do it.",
+                    "Coba posisikan dirimu di sepatu orang lain sebelum berdebat.",
+                    "Gunakan teknik manajemen waktu (seperti Pomodoro) agar tidak larut dalam riset."
+                ], 
+                job: "Programmer AI, Data Scientist, Fisikawan, Dosen Filsafat, Analis Keamanan Siber, Arsitek Sistem, Peneliti, Ahli Matematika, Komposer Musik, Ekonom.", 
+                partner: "ENTJ atau ESTJ" 
+            },
+
+            "ESTP": { 
+                name: "The Entrepreneur (Pengusaha)", 
+                str: [
+                    "<strong>Energi & Aksi:</strong> Kamu tidak suka teori, kamu suka praktik. Kamu belajar paling cepat dengan langsung terjun ke lapangan.",
+                    "<strong>Perseptif & Negosiator:</strong> Kamu sangat jago membaca bahasa tubuh dan nada suara, membuatmu unggul dalam penjualan dan negosiasi.",
+                    "<strong>Berani Ambil Risiko:</strong> Di saat orang lain ragu dan takut, kamu berani bertaruh dan seringkali memenangkan peluang besar."
+                ], 
+                weak: [
+                    "<strong>Impulsif:</strong> Bertindak dulu, mikir belakangan. Sering menyesal karena keputusan gegabah tanpa riset.",
+                    "<strong>Cepat Bosan:</strong> Kamu tidak tahan dengan penjelasan yang bertele-tele, teori abstrak, atau rutinitas kantor yang kaku.",
+                    "<strong>Melanggar Aturan:</strong> Kamu cenderung menganggap aturan sebagai 'saran' daripada kewajiban, yang bisa memicu masalah hukum/sosial."
+                ], 
+                dev: [
+                    "Sebelum bertindak, tanya dirimu 'Apa efeknya 1 tahun lagi?'.",
+                    "Selesaikan apa yang kamu mulai, jangan tinggalkan kekacauan untuk orang lain.",
+                    "Luangkan waktu untuk introspeksi diri, jangan terus berlari."
+                ], 
+                job: "Sales Manager, Entrepreneur, Polisi/Militer, Marketing Lapangan, Kontraktor, Pialang Saham, Atlet Profesional, Paramedis, Aktor Stuntman, Developer Properti.", 
+                partner: "ISFJ atau ISTJ" 
+            },
+
+            "ESFP": { 
+                name: "The Entertainer (Penghibur)", 
+                str: [
+                    "<strong>Magnet Sosial:</strong> Di mana ada kamu, di situ suasana jadi hidup. Kamu punya bakat alami membuat orang lain bahagia.",
+                    "<strong>Optimisme Menular:</strong> Kamu selalu melihat sisi terang kehidupan (Glass half full) dan mengajak orang lain bersenang-senang.",
+                    "<strong>Estetika & Showmanship:</strong> Kamu tahu cara tampil menarik, memiliki selera fashion bagus, dan jago presentasi."
+                ], 
+                weak: [
+                    "<strong>Menghindari Masalah Serius:</strong> Kamu lebih suka lari ke kesenangan sesaat daripada menghadapi konflik atau pembicaraan berat.",
+                    "<strong>Manajemen Keuangan Buruk:</strong> Cenderung impulsif dalam belanja demi kepuasan sesaat atau gengsi.",
+                    "<strong>Sulit Fokus Jangka Panjang:</strong> Mudah terdistraksi oleh hal-hal baru yang lebih berkilau, sulit berkomitmen pada rencana panjang."
+                ], 
+                dev: [
+                    "Belajarlah menabung dan investasi untuk masa depan.",
+                    "Hidup tidak selamanya pesta. Belajarlah nyaman dengan kesedihan dan keheningan.",
+                    "Latih kedisiplinan saat pekerjaan mulai terasa membosankan."
+                ], 
+                job: "Event Organizer, Aktor/Selebgram, Tour Guide, Public Relations, Sales Retail, Pramugari/a, Guru TK, Fashion Designer, Terapis Rekreasi, Presenter TV.", 
+                partner: "ISFJ atau ISTJ" 
+            },
+
+            "ENFP": { 
+                name: "The Campaigner (Juru Kampanye)", 
+                str: [
+                    "<strong>Konektor Ide:</strong> Kamu jago menghubungkan hal-hal yang tampaknya tidak berkaitan menjadi ide inovatif yang brilian.",
+                    "<strong>Komunikasi Hangat:</strong> Kamu sangat pandai berbicara, persuasif, dan membuat orang lain merasa didengarkan secara tulus.",
+                    "<strong>Antusiasme Tinggi:</strong> Semangatmu menular. Kamu bisa memotivasi tim yang sedang lesu hanya dengan energimu."
+                ], 
+                weak: [
+                    "<strong>Overthinking Sosial:</strong> Sering mencari makna ganda di balik kata-kata orang lain (padahal mungkin tidak ada maksud apa-apa).",
+                    "<strong>Sulit Menyelesaikan Proyek:</strong> Kamu punya 1000 ide awal, tapi sulit menyelesaikan satu pun sampai tuntas karena bosan.",
+                    "<strong>People Pleaser:</strong> Terlalu ingin disukai semua orang sampai mengorbankan prinsip atau kebutuhan sendiri."
+                ], 
+                dev: [
+                    "Pilih 1 ide terbaik dan selesaikan. Jangan mulai yang baru sebelum selesai.",
+                    "Pahami bahwa tidak semua orang akan menyukaimu, dan itu tidak masalah.",
+                    "Telitilah pada fakta dan data kecil agar tidak teledor."
+                ], 
+                job: "Creative Director, Jurnalis, Diplomat, Campaign Manager, Motivator, Copywriter, HRD, Guru Seni, Konsultan Brand, Podcaster.", 
+                partner: "INFJ atau INTJ" 
+            },
+
+            "ENTP": { 
+                name: "The Debater (Pendebat)", 
+                str: [
+                    "<strong>Inovator Cepat:</strong> Otakmu berpikir sangat cepat, selalu punya argumen balik, solusi instan, dan ide 'out of the box'.",
+                    "<strong>Berwawasan Luas:</strong> Kamu tahu sedikit tentang segalanya (Generalis), membuatmu menjadi teman ngobrol yang sangat seru.",
+                    "<strong>Karismatik & Persuasif:</strong> Percaya diri tinggi dan mampu mempengaruhi orang lain dengan logika tajam dan humor."
+                ], 
+                weak: [
+                    "<strong>Suka Berdebat (Argumentatif):</strong> Terkadang kamu berdebat hanya untuk kesenangan, yang bisa membuat orang lain lelah atau tersinggung.",
+                    "<strong>Benci Detail Eksekusi:</strong> Kamu suka ide besar, tapi benci proses implementasi yang detail dan rutin.",
+                    "<strong>Kurang Peka:</strong> Sering menyinggung perasaan orang lain dengan candaan sarkas atau kritik yang terlalu tajam."
+                ], 
+                dev: [
+                    "Cobalah diam dan dengarkan tanpa menyusun argumen bantahan di kepalamu.",
+                    "Ide bagus hanyalah mimpi tanpa eksekusi yang konsisten.",
+                    "Belajarlah menghargai perasaan orang meskipun tidak logis bagimu."
+                ], 
+                job: "Pengacara, Konsultan Bisnis, Startup Founder, Trader Saham, Analis Politik, Direktur Kreatif, Insinyur Sistem, Marketing Strategist, Detektif, Aktor.", 
+                partner: "INFJ atau INTJ" 
+            },
+
+            "ESTJ": { 
+                name: "The Executive (Eksekutif)", 
+                str: [
+                    "<strong>Dedikasi & Loyalitas:</strong> Jika kamu berkomitmen pada suatu tugas atau komunitas, kamu akan menaatinya sampai tuntas.",
+                    "<strong>Pengorganisir Ulung:</strong> Kamu mampu mengatur orang, sumber daya, dan logistik dengan sangat efisien dan sistematis.",
+                    "<strong>Tegas & Langsung:</strong> Tidak ada drama. Hitam adalah hitam, putih adalah putih. Kamu memimpin dengan kejelasan."
+                ], 
+                weak: [
+                    "<strong>Kaku & Keras Kepala:</strong> Sulit menerima cara baru yang belum teruji tradisi atau berbeda dari opinimu.",
+                    "<strong>Workaholic:</strong> Cenderung menilai harga diri seseorang hanya dari produktivitas kerjanya, sulit untuk rileks.",
+                    "<strong>Menghakimi:</strong> Cepat menilai orang lain yang tidak se-disiplin atau se-teratur dirimu."
+                ], 
+                dev: [
+                    "Pahami bahwa tidak semua orang punya kapasitas kerja atau metode sepertimu.",
+                    "Terima perbedaan; cara orang lain mungkin beda, tapi hasilnya bisa sama baiknya.",
+                    "Jadwalkan waktu istirahat. Rileks itu penting untuk produktivitas jangka panjang."
+                ], 
+                job: "CEO/Direktur, Perwira Militer, Manajer Proyek, Hakim, Administrator Database, Kepala Sekolah, Auditor, Manajer Bank, Polisi, Pengacara Korporat.", 
+                partner: "ISFP atau ISTP" 
+            },
+
+            "ESFJ": { 
+                name: "The Consul (Pengasuh)", 
+                str: [
+                    "<strong>Kecerdasan Sosial:</strong> Kamu tahu persis tata krama sosial dan cara membuat semua orang di ruangan merasa nyaman dan diterima.",
+                    "<strong>Sangat Loyal & Perhatian:</strong> Selalu membela teman dan keluarga, rela berkorban waktu dan tenaga demi kelompok.",
+                    "<strong>Terorganisir & Praktis:</strong> Sangat baik dalam mengurus detail kebutuhan sehari-hari dan administrasi rutin."
+                ], 
+                weak: [
+                    "<strong>Butuh Validasi Eksternal:</strong> Harga dirimu terlalu bergantung pada pujian atau penerimaan orang lain.",
+                    "<strong>Takut Konflik:</strong> Sering setuju pada hal yang salah hanya agar tidak ada perdebatan, atau membicarakan orang di belakang.",
+                    "<strong>Suka Mengontrol:</strong> Terkadang terlalu ikut campur urusan orang lain dengan dalih 'perhatian' atau 'kebaikan'."
+                ], 
+                dev: [
+                    "Temukan kebahagiaan dari dalam diri, bukan dari 'likes' atau pujian orang lain.",
+                    "Konflik sehat itu perlu untuk pertumbuhan hubungan, jangan dihindari terus.",
+                    "Biarkan orang lain belajar dari kesalahannya sendiri, jangan selalu diselamatkan."
+                ], 
+                job: "Kepala Sekolah, Office Manager, Perawat, Event Organizer, Pramugari/a, Humas, Konselor Pendidikan, Admin HRD, Pekerja Sosial, Manajer Hotel.", 
+                partner: "ISFP atau ISTP" 
+            },
+
+            "ENFJ": { 
+                name: "The Protagonist (Protagonis)", 
+                str: [
+                    "<strong>Pemimpin Karismatik:</strong> Orang alami mengikuti arahanmu karena kamu memimpin dengan inspirasi dan empati, bukan ketakutan.",
+                    "<strong>Empati Aktif:</strong> Kamu tidak hanya merasakan masalah orang, tapi turun tangan secara nyata untuk membantunya.",
+                    "<strong>Diplomatis:</strong> Sangat jago mendamaikan dua pihak yang bertikai dan membangun konsensus dalam tim."
+                ], 
+                weak: [
+                    "<strong>Terlalu Idealis:</strong> Sering kecewa berat pada manusia yang tidak memenuhi standar moral tinggimu.",
+                    "<strong>Selfless Berlebihan:</strong> Mengorbankan kebutuhan diri sendiri sampai sakit fisik/mental demi menolong orang lain.",
+                    "<strong>Sangat Sensitif Kritik:</strong> Merasa gagal total jika ada satu orang saja yang tidak menyukaimu atau mengkritik niatmu."
+                ], 
+                dev: [
+                    "Belajarlah menetapkan batasan. Kamu tidak bisa menyelamatkan semua orang.",
+                    "Realistis: Terimalah bahwa konflik dan ketidaksukaan adalah bagian dari hidup.",
+                    "Gunakan logika objektif saat ada masalah, jangan hanya mengandalkan perasaan."
+                ], 
+                job: "Manajer HRD, Politikus, Motivator, Sutradara, Kepala Yayasan Sosial, Guru/Dosen, Konsultan PR, Psikolog Organisasi, Sales Trainer, Diplomat.", 
+                partner: "INFP atau ISFP" 
+            },
+
+            "ENTJ": { 
+                name: "The Commander (Komandan)", 
+                str: [
+                    "<strong>Efisiensi Brutal:</strong> Kamu mampu melihat ketidakefisienan dalam sistem dengan cepat dan langsung memperbaikinya tanpa ragu.",
+                    "<strong>Percaya Diri Tinggi:</strong> Ragu-ragu bukan kamusmu. Kamu mengambil keputusan sulit dengan cepat dan berani menanggung risiko.",
+                    "<strong>Visioner Strategis:</strong> Selalu berpikir 10 langkah ke depan untuk mencapai tujuan besar dan dominasi pasar/bidang."
+                ], 
+                weak: [
+                    "<strong>Dominan & Intimidatif:</strong> Orang sering takut menyampaikan ide padamu karena takut dikritik tajam atau dianggap bodoh.",
+                    "<strong>Tidak Sabaran:</strong> Sangat benci kelambanan, alasan, atau ketidakkompetenan orang lain.",
+                    "<strong>Mengabaikan Emosi:</strong> Sering menginjak perasaan orang lain demi mencapai target, yang bisa merusak moral tim."
+                ], 
+                dev: [
+                    "Kembangkan Kecerdasan Emosional (EQ). Motivasi positif lebih kuat daripada ketakutan.",
+                    "Dengarkan bawahan. Kadang ide terbaik datang dari orang yang paling pendiam.",
+                    "Latih kesabaran. Pahami bahwa setiap orang punya ritme kerja yang berbeda."
+                ], 
+                job: "Eksekutif Perusahaan (CEO/COO), Pengacara Korporat, Konsultan Manajemen, Rektor Universitas, Hakim, Entrepreneur, Analis Keuangan, Dokter Bedah, Manajer Proyek Senior, Politikus.", 
+                partner: "INFP atau INTP" 
+            }
+        };
+
+        let idx = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function startTest() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('quiz').classList.remove('hidden');
+            document.getElementById('q-total').innerText = questions.length;
+            renderQ();
+        }
+
+        function renderQ() {
+            const q = questions[idx];
+            document.getElementById('q-num').innerText = idx + 1;
+            document.getElementById('q-text').innerText = q.t;
+            
+            // Progress Bar
+            const percent = ((idx) / questions.length) * 100;
+            document.getElementById('bar').style.width = percent + '%';
+            
+            // Render Options
+            const container = document.getElementById('opts');
+            container.innerHTML = '';
+            
+            q.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-6 rounded-2xl border border-slate-200 bg-white/50 hover:bg-white hover:shadow-md transition-all duration-200 font-medium text-slate-700 text-lg leading-relaxed';
+                
+                if(userAnswers[idx] === opt.v) {
+                    btn.classList.add('option-selected');
+                }
+                
+                btn.innerHTML = opt.t;
+                
+                // AUTO NEXT LOGIC
+                btn.onclick = () => {
+                    // 1. Remove selection from siblings
+                    Array.from(container.children).forEach(child => child.classList.remove('option-selected'));
+                    
+                    // 2. Add visual feedback to clicked button
+                    btn.classList.add('option-selected');
+                    
+                    // 3. Save Answer
+                    userAnswers[idx] = opt.v;
+                    
+                    // 4. Auto Advance with slight delay for visual effect
+                    setTimeout(() => {
+                        nextQ();
+                    }, 300);
+                };
+                container.appendChild(btn);
+            });
+
+            document.getElementById('btn-back').disabled = (idx === 0);
+        }
+
+        function nextQ() {
+            if(idx < questions.length - 1) {
+                idx++;
+                renderQ();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function prevQ() {
+            if(idx > 0) {
+                idx--;
+                renderQ();
+            }
+        }
+
+        function calculateResult() {
+            let scores = {E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0};
+            userAnswers.forEach(ans => { if(ans) scores[ans]++; });
+
+            const calcPct = (val) => Math.round((val / 3) * 100);
+            let pE = calcPct(scores.E), pI = calcPct(scores.I);
+            let pS = calcPct(scores.S), pN = calcPct(scores.N);
+            let pT = calcPct(scores.T), pF = calcPct(scores.F);
+            let pJ = calcPct(scores.J), pP = calcPct(scores.P);
+
+            let type = "";
+            type += scores.E >= scores.I ? "E" : "I";
+            type += scores.S >= scores.N ? "S" : "N";
+            type += scores.T >= scores.F ? "T" : "F";
+            type += scores.J >= scores.P ? "J" : "P";
+
+            showResult(type, {pE, pI, pS, pN, pT, pF, pJ, pP});
+        }
+
+        function showResult(type, pct) {
+            document.getElementById('quiz').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+            
+            const data = db[type];
+            
+            document.getElementById('r-type').innerText = type;
+            document.getElementById('r-name').innerText = data.name;
+
+            // Helper function to fill lists safely
+            const fill = (id, arr) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                let h = ""; 
+                arr.forEach(x => h += `<li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-emerald-500 text-xs"></i><span>${x}</span></li>`);
+                el.innerHTML = h;
+            };
+
+            fill('list-str', data.str);
+            fill('list-weak', data.weak);
+            fill('list-dev', data.dev);
+            
+            // Job Tags
+            let jobsHtml = "";
+            data.job.split(',').forEach(j => {
+                jobsHtml += `<span class='bg-white border border-blue-100 text-blue-600 px-4 py-2 rounded-xl text-xs font-bold shadow-sm hover:shadow-md transition-shadow cursor-default'>${j.trim()}</span>`;
+            });
+            document.getElementById('list-job').innerHTML = jobsHtml;
+
+            document.getElementById('r-partner').innerText = data.partner;
+
+            // Render Charts
+            const setBar = (id, val) => {
+                let el = document.getElementById(id);
+                if(el) {
+                    el.style.width = (val < 15 ? 15 : val) + '%';
+                    el.innerText = val + '%';
+                }
+            };
+            setBar('bar-e', pct.pE); setBar('bar-i', pct.pI);
+            setBar('bar-s', pct.pS); setBar('bar-n', pct.pN);
+            setBar('bar-t', pct.pT); setBar('bar-f', pct.pF);
+            setBar('bar-j', pct.pJ); setBar('bar-p', pct.pP);
+            
+            window.scrollTo(0,0);
+        }
+
+        function shareToWA() {
+            const type = document.getElementById('r-type').innerText;
+            const name = document.getElementById('r-name').innerText;
+            const text = `Saya baru saja tes MBTI di Personality Hub! Hasil saya: ${type} (${name}). Cek kepribadianmu juga di sini!`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // Shared Logic for Intro & Footer Library
+        function checkTypeLogic(selectId, resultId) {
+            let type = document.getElementById(selectId).value;
+            let data = db[type]; 
+
+            const formatList = (arr) => arr.map(item => `<li class="mb-2 flex gap-2 items-start"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></span><span>${item}</span></li>`).join("");
+
+            let html = `
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-emerald-500/30">
+                        ${type.substring(0,1)}
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-3xl font-bold text-slate-800">${type}</h3>
+                        <p class="text-emerald-600 font-bold">${data.name}</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-8 text-sm text-slate-600">
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-3 uppercase text-xs tracking-wider border-b pb-1 border-slate-100">Kekuatan Utama</h4>
+                        <ul class="pl-2">${formatList(data.str)}</ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-3 uppercase text-xs tracking-wider border-b pb-1 border-slate-100">Blind Spot</h4>
+                        <ul class="pl-2">${formatList(data.weak)}</ul>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h4 class="font-bold text-blue-800 mb-1 text-xs uppercase">Karir Potensial</h4>
+                            <p class="leading-relaxed text-blue-600 font-medium">${data.job}</p>
+                        </div>
+                        <div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                            <h4 class="font-bold text-rose-800 mb-1 text-xs uppercase">Partner Ideal</h4>
+                            <p class="leading-relaxed text-rose-600 font-medium">❤️ ${data.partner}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            let resDiv = document.getElementById(resultId);
+            resDiv.innerHTML = html;
+            resDiv.classList.remove('hidden');
+        }
+
+        function checkType() {
+            checkTypeLogic('lib-select', 'lib-result');
+        }
+
+        function checkTypeFooter() {
+            checkTypeLogic('lib-select-footer', 'lib-result-footer');
+        }
+    </script>
+</body>
+</html>

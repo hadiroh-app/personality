@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Kepribadian Enneagram | Premium</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ICONS (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ios: {
+                            blue: '#007AFF',
+                            purple: '#AF52DE',
+                            pink: '#FF2D55',
+                            teal: '#5AC8FA',
+                            yellow: '#FFCC00',
+                            bg: '#F8FAFC'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 10s ease-in-out infinite',
+                        'float-delayed': 'float 12s ease-in-out infinite reverse',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '50%': { transform: 'translate(20px, -20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* AURORA BACKGROUND BLOBS */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #E0C3FC; animation: float 15s infinite; }
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #B5FFFC; animation: float-delayed 18s infinite; }
+        .blob-3 { top: 40%; left: 30%; width: 400px; height: 400px; background: #FFDEE9; animation: pulse-slow 10s infinite; }
+
+        /* GLASSMORPHISM CARD */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        /* IOS SQUIRCLE ICON */
+        .ios-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .ios-icon:active { transform: scale(0.95); }
+        .ios-icon::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 45%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+            border-bottom-left-radius: 100%; border-bottom-right-radius: 100%;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: 0; } }
+        
+        /* Slide Animations for Library */
+        .slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+        .slide-out-right { animation: slideOutRight 0.3s ease-in forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+    </style>
+</head>
+<body class="bg-ios-bg text-slate-800 antialiased min-h-screen relative selection:bg-ios-purple selection:text-white">
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- NAV BAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4">
+        <div class="max-w-2xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="glass-card px-4 py-2 rounded-full flex items-center gap-2 hover:bg-white/90 transition text-sm font-semibold text-slate-600">
+                <i class="fa-solid fa-arrow-left"></i> Home
+            </a>
+            <div class="glass-card px-3 py-1 rounded-full text-xs font-bold text-slate-500 tracking-widest uppercase">
+                Enneagram Personality Test
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container mx-auto max-w-2xl px-5 pt-24 pb-12 min-h-screen flex flex-col justify-center">
+        
+        <!-- SECTION: INTRO -->
+        <div id="intro-view" class="fade-in text-center">
+            <div class="mb-6 flex justify-center">
+                <div class="ios-icon bg-gradient-to-br from-indigo-500 to-purple-600 w-20 h-20 rounded-3xl shadow-purple-500/30">
+                    <i class="fa-solid fa-fingerprint text-3xl text-white z-10"></i>
+                </div>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mb-4 leading-tight">
+                Kenali Diri <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Yang Sebenarnya</span>
+            </h1>
+            
+            <p class="font-sans text-slate-600 text-lg mb-8 leading-relaxed">
+                Ini bukan sekadar tes kepribadian biasa. Kami akan menganalisis <strong>motivasi terdalam</strong> dan <strong>luka batin</strong> yang membentuk karaktermu selama ini.
+            </p>
+
+            <!-- Library Grid Preview -->
+            <div class="glass-card rounded-3xl p-6 mb-8 text-left">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif font-bold text-lg text-slate-700">Kamus 9 Karakter</h3>
+                    <button onclick="openLibraryModal()" class="text-xs font-bold text-ios-blue hover:underline">LIHAT SEMUA</button>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+                    <div id="intro-library-preview" class="flex gap-3"></div>
+                </div>
+            </div>
+
+            <button onclick="startTest()" class="group relative w-full py-4 rounded-2xl bg-slate-900 text-white font-sans font-bold text-lg shadow-xl shadow-slate-900/20 overflow-hidden transition transform hover:scale-[1.02]">
+                <span class="relative z-10">Mulai Tes (18 Pertanyaan)</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            </button>
+        </div>
+
+        <!-- SECTION: QUIZ -->
+        <div id="quiz-view" class="hidden">
+            <div class="glass-card rounded-2xl p-4 mb-6 flex items-center gap-4">
+                <div class="ios-icon bg-gradient-to-br from-slate-700 to-slate-900 w-10 h-10 shrink-0">
+                    <span id="q-num" class="text-white font-bold font-sans z-10">1</span>
+                </div>
+                <div class="w-full">
+                    <div class="flex justify-between text-xs font-bold text-slate-400 mb-1 uppercase tracking-wider">
+                        <span>Progress</span>
+                        <span>18 Pertanyaan</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-ios-blue to-ios-purple w-0 transition-all duration-500 ease-out"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="font-serif text-2xl md:text-3xl text-slate-800 font-bold mb-6 text-center">
+                Mana yang lebih "Gue Banget"?
+            </h2>
+            <p class="text-center text-slate-500 text-sm mb-6 -mt-4 italic">Pilih satu yang paling dominan, meskipun keduanya cocok.</p>
+
+            <div id="options-container" class="space-y-4"></div>
+
+            <div class="flex gap-3 mt-8">
+                <button id="btn-back" onclick="prevQ()" disabled class="flex-1 py-3 rounded-xl bg-white/50 text-slate-500 font-bold border border-white disabled:opacity-50 transition hover:bg-white">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: RESULT -->
+        <div id="result-view" class="hidden">
+            <div class="glass-card rounded-[2rem] p-8 text-center mb-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Arketipe Dominan Kamu</p>
+                <div class="flex justify-center mb-4">
+                    <div id="res-icon" class="ios-icon w-24 h-24 rounded-3xl shadow-xl z-10">
+                        <i id="res-fa-icon" class="fa-solid fa-crown text-4xl text-white"></i>
+                    </div>
+                </div>
+                <h1 id="res-type-num" class="font-sans text-ios-purple font-bold text-lg mb-1">Tipe ?</h1>
+                <h2 id="res-name" class="font-serif text-3xl md:text-4xl font-bold text-slate-800 mb-3">The Name</h2>
+                <p id="res-motto" class="font-sans text-slate-500 italic text-sm border-t border-slate-200 pt-3 mx-auto max-w-xs"></p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="font-serif font-bold text-lg text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-brain text-ios-purple"></i> Analisis Psikologis
+                    </h3>
+                    <div class="space-y-4 text-sm text-slate-600">
+                        <div class="bg-white/50 p-4 rounded-xl border border-white">
+                            <strong class="block text-slate-800 text-xs uppercase tracking-wide mb-1">🔍 Apa yang Diam-diam Kamu Cari?</strong>
+                            <p id="res-desire" class="leading-relaxed"></p>
+                        </div>
+                        <div class="bg-red-50/50 p-4 rounded-xl border border-red-100">
+                            <strong class="block text-red-600 text-xs uppercase tracking-wide mb-1">😱 Apa yang Paling Kamu Takuti?</strong>
+                            <p id="res-fear" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+                        <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                            <strong class="block text-indigo-600 text-xs uppercase tracking-wide mb-1">👶 Pesan Bawah Sadar Masa Kecil</strong>
+                            <p id="res-child" class="italic text-slate-700"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-green-400">
+                        <strong class="block text-green-600 text-xs uppercase font-bold mb-2"><i class="fa-solid fa-arrow-trend-up"></i> Saat Kamu Sehat (Growth)</strong>
+                        <p id="res-growth" class="text-sm text-slate-600 leading-snug"></p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-red-400">
+                        <strong class="block text-red-500 text-xs uppercase font-bold mb-2"><i class="fa-solid fa-arrow-trend-down"></i> Saat Kamu Stres</strong>
+                        <p id="res-stress" class="text-sm text-slate-600 leading-snug"></p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="font-serif font-bold text-lg text-slate-800 mb-3">🚀 Tips Buat Kamu</h3>
+                    <ul id="res-advice" class="space-y-3 text-sm text-slate-600 list-none pl-0"></ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                     <h3 class="font-serif font-bold text-lg text-slate-800 mb-4">Potensi Lainnya</h3>
+                     <p class="text-xs text-slate-400 mb-3">Kamu mungkin juga memiliki sifat dari tipe ini:</p>
+                     <div id="top-scores-list" class="space-y-3"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-4">
+                    <button onclick="shareWhatsapp()" class="col-span-1 py-3 rounded-xl bg-[#25D366] text-white font-bold shadow-lg shadow-green-500/20 transition hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Share
+                    </button>
+                    <button onclick="location.reload()" class="col-span-1 py-3 rounded-xl bg-slate-800 text-white font-bold shadow-lg shadow-slate-800/20 transition hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Ulang
+                    </button>
+                </div>
+                 <button onclick="openLibraryModal()" class="w-full mt-3 py-3 rounded-xl bg-white/60 text-ios-blue font-bold border border-white transition hover:bg-white">
+                    <i class="fa-solid fa-book-open mr-2"></i> Lihat Semua Karakter
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+<!-- LIBRARY MODAL (UPDATED: FLOATING CENTER) -->
+    <div id="library-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop" onclick="closeLibraryModal()"></div>
+        
+        <!-- Modal Wrapper (FLOATING CARD) -->
+        <div id="modal-content" class="relative w-[90%] max-w-[500px] h-[80vh] bg-[#F8FAFC] rounded-3xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform scale-90 opacity-0 translate-y-10">
+            
+            <!-- VIEW 1: LIST -->
+            <div id="lib-view-list" class="flex flex-col h-full">
+                <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-white/80 backdrop-blur-md shrink-0 z-10">
+                    <h3 class="font-serif font-bold text-xl text-slate-800">Kamus Enneagram</h3>
+                    <button onclick="closeLibraryModal()" class="w-8 h-8 bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <!-- PENTING: pb-24 agar item terakhir tidak kepotong -->
+                <div class="flex-1 overflow-y-auto p-4 space-y-3 pb-24 scroll-smooth" id="library-content">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+
+            <!-- VIEW 2: DETAIL -->
+            <div id="lib-view-detail" class="hidden absolute inset-0 bg-[#F8FAFC] z-20 flex flex-col h-full">
+                <div class="p-5 border-b border-slate-200 flex items-center gap-3 bg-white/80 backdrop-blur-md shrink-0 z-10">
+                    <button onclick="hideLibraryDetail()" class="text-ios-blue font-medium flex items-center gap-1 py-1 px-2 -ml-2 rounded-lg hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-chevron-left"></i> Kembali
+                    </button>
+                    <h3 class="font-bold text-slate-800 ml-auto mr-auto pr-8">Detail Karakter</h3>
+                </div>
+                
+                <!-- PENTING: pb-24 agar scroll tidak mentok bawah -->
+                <div class="flex-1 overflow-y-auto p-5 pb-24 scroll-smooth">
+                    <!-- Detail Content Container -->
+                    <div class="glass-card rounded-[2rem] p-6 text-center mb-6 relative overflow-hidden bg-white">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+                        <div class="flex justify-center mb-4 mt-2">
+                            <div id="lib-det-icon" class="ios-icon w-20 h-20 rounded-3xl shadow-xl z-10">
+                                <i id="lib-det-fa" class="fa-solid fa-crown text-3xl text-white"></i>
+                            </div>
+                        </div>
+                        <h1 id="lib-det-type" class="font-sans text-ios-purple font-bold text-md mb-1">Type 1</h1>
+                        <h2 id="lib-det-name" class="font-serif text-2xl font-bold text-slate-800 mb-2">The Name</h2>
+                        <p id="lib-det-motto" class="font-sans text-slate-500 italic text-sm"></p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl p-5 bg-white/60">
+                            <strong class="block text-slate-800 text-xs uppercase tracking-wide mb-1">🔍 Desire (Keinginan)</strong>
+                            <p id="lib-det-desire" class="text-sm text-slate-600 mb-3"></p>
+                            <div class="border-t border-slate-200 my-2"></div>
+                            <strong class="block text-red-600 text-xs uppercase tracking-wide mb-1">😱 Fear (Ketakutan)</strong>
+                            <p id="lib-det-fear" class="text-sm text-slate-600"></p>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-green-400 bg-white/60">
+                            <strong class="block text-green-600 text-xs uppercase font-bold mb-2">Saat Sehat (Growth)</strong>
+                            <p id="lib-det-growth" class="text-sm text-slate-600"></p>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-red-400 bg-white/60">
+                            <strong class="block text-red-500 text-xs uppercase font-bold mb-2">Saat Stres</strong>
+                            <p id="lib-det-stress" class="text-sm text-slate-600"></p>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 bg-white/60">
+                            <h3 class="font-bold text-slate-800 mb-2">🚀 Tips Pengembangan</h3>
+                            <ul id="lib-det-advice" class="space-y-2 text-sm text-slate-600 list-disc pl-4"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA ---
+        const typeAssets = {
+            "1": { color: "from-blue-500 to-cyan-500", icon: "fa-scale-balanced", shadow: "shadow-blue-500/30" },
+            "2": { color: "from-pink-500 to-rose-500", icon: "fa-heart", shadow: "shadow-pink-500/30" },
+            "3": { color: "from-amber-400 to-orange-500", icon: "fa-trophy", shadow: "shadow-orange-500/30" },
+            "4": { color: "from-purple-500 to-indigo-600", icon: "fa-palette", shadow: "shadow-purple-500/30" },
+            "5": { color: "from-sky-600 to-blue-800", icon: "fa-glasses", shadow: "shadow-blue-800/30" },
+            "6": { color: "from-slate-500 to-slate-700", icon: "fa-shield-halved", shadow: "shadow-slate-500/30" },
+            "7": { color: "from-yellow-400 to-green-400", icon: "fa-plane", shadow: "shadow-yellow-500/30" },
+            "8": { color: "from-red-600 to-rose-700", icon: "fa-fire", shadow: "shadow-red-500/30" },
+            "9": { color: "from-teal-400 to-emerald-500", icon: "fa-dove", shadow: "shadow-teal-500/30" }
+        };
+
+        const db = {
+            "1": { 
+                n: "The Reformer", 
+                alias: "Si Perfeksionis",
+                m: "Kalau bisa dilakukan dengan sempurna, kenapa harus setengah-setengah?", 
+                desire: "Ingin jadi pribadi benar, berintegritas, tanpa kesalahan.",
+                fear: "Takut dianggap 'buruk', cacat, korup, atau tidak sempurna.",
+                child: "Kamu merasa harus selalu jadi anak baik & benar agar diterima.",
+                growth: "Kamu jadi lebih rileks, spontan, dan bisa menikmati hidup (ke arah Tipe 7).",
+                stress: "Kamu jadi mudah tersinggung, murung, dan merasa tidak dimengerti (ke arah Tipe 4).",
+                advice: ["Maafkan dirimu, kesalahan kecil itu wajar.", "Dunia tidak runtuh jika ada yang miring.", "Delegasikan tugas, jangan semua sendiri."]
+            },
+            "2": { 
+                n: "The Helper", 
+                alias: "Si Penolong Tulus",
+                m: "Aku bahagia kalau orang-orang di sekitarku bahagia.", 
+                desire: "Ingin merasa dicintai, dibutuhkan, dan diapresiasi.",
+                fear: "Takut tidak diinginkan, tidak berharga, atau tidak dicintai.",
+                child: "Kamu merasa tidak boleh punya kebutuhan sendiri.",
+                growth: "Kamu jadi lebih sadar emosi diri sendiri & kreatif (ke arah Tipe 4).",
+                stress: "Kamu jadi agresif, menyalahkan, dan menuntut (ke arah Tipe 8).",
+                advice: ["Belajar bilang 'Tidak' tanpa rasa bersalah.", "Jangan membeli cinta dengan jasa.", "Self-care itu bukan egois."]
+            },
+            "3": { 
+                n: "The Achiever", 
+                alias: "Sang Bintang",
+                m: "Dunia melihat hasil, bukan proses. Aku harus jadi yang terbaik.", 
+                desire: "Ingin merasa berharga, dikagumi, dan kompeten.",
+                fear: "Takut gagal, dipermalukan, atau dianggap useless.",
+                child: "Kamu merasa hanya disayang kalau berprestasi.",
+                growth: "Kamu jadi lebih setia kawan dan kooperatif (ke arah Tipe 6).",
+                stress: "Kamu jadi apatis dan kehilangan motivasi (ke arah Tipe 9).",
+                advice: ["Kamu berharga meski tanpa piala.", "Jujurlah pada perasaanmu.", "Istirahatlah, kamu bukan robot."]
+            },
+            "4": { 
+                n: "The Individualist", 
+                alias: "Si Unik & Melankolis",
+                m: "Aku merasa ada sesuatu yang hilang, yang orang lain nggak paham.", 
+                desire: "Ingin menemukan jati diri unik & berbeda.",
+                fear: "Takut tidak punya identitas atau jadi orang biasa-biasa saja.",
+                child: "Kamu merasa harus berbeda untuk diperhatikan.",
+                growth: "Kamu jadi lebih disiplin dan objektif (ke arah Tipe 1).",
+                stress: "Kamu jadi manja dan manipulatif (ke arah Tipe 2).",
+                advice: ["Jangan tenggelam dalam drama.", "Fokus pada apa yang kamu miliki.", "Disiplin membantumu berkarya."]
+            },
+            "5": { 
+                n: "The Investigator", 
+                alias: "Si Pengamat Cerdas",
+                m: "Aku butuh ruang sendiri untuk memahami dunia ini.", 
+                desire: "Ingin menjadi kompeten, tahu segalanya, dan mandiri.",
+                fear: "Takut menjadi tidak berguna, tidak mampu, atau bodoh.",
+                child: "Kamu merasa duniamu terlalu intrusif.",
+                growth: "Kamu jadi lebih percaya diri dan bertindak nyata (ke arah Tipe 8).",
+                stress: "Kamu jadi hiperaktif dan tidak fokus (ke arah Tipe 7).",
+                advice: ["Rasakan juga tubuhmu, jangan cuma di kepala.", "Bagikan ilmumu.", "Keluarlah dari guamu sesekali."]
+            },
+            "6": { 
+                n: "The Loyalist", 
+                alias: "Si Penjaga Setia",
+                m: "Siapkan payung sebelum hujan. Waspada itu wajib.", 
+                desire: "Ingin rasa aman, kepastian, dan dukungan.",
+                fear: "Takut tidak ada dukungan, bahaya, atau salah langkah.",
+                child: "Kamu merasa tidak bisa percaya insting sendiri.",
+                growth: "Kamu jadi lebih rileks dan optimis (ke arah Tipe 9).",
+                stress: "Kamu jadi kompetitif dan arogan (ke arah Tipe 3).",
+                advice: ["Percayalah pada instingmu.", "Kurangi overthinking.", "Fokus pada hal positif saat ini."]
+            },
+            "7": { 
+                n: "The Enthusiast", 
+                alias: "Si Petualang Seru",
+                m: "Hidup cuma sekali, ayo kita bikin seru!", 
+                desire: "Ingin merasa puas, bahagia, dan bebas.",
+                fear: "Takut terjebak dalam rasa sakit atau kebosanan.",
+                child: "Kamu merasa harus selalu ceria agar tidak ditinggal.",
+                growth: "Kamu jadi lebih fokus dan tenang (ke arah Tipe 5).",
+                stress: "Kamu jadi perfeksionis dan kritis (ke arah Tipe 1).",
+                advice: ["Selesaikan satu hal dulu.", "Hadapi rasa sedih, jangan lari.", "Kualitas > Kuantitas."]
+            },
+            "8": { 
+                n: "The Challenger", 
+                alias: "Sang Bos",
+                m: "Aku yang pegang kendali. Jangan atur aku.", 
+                desire: "Ingin melindungi diri dan memegang kendali.",
+                fear: "Takut disakiti, dikendalikan, atau dimanfaatkan.",
+                child: "Kamu merasa tidak boleh terlihat lemah.",
+                growth: "Kamu jadi lebih peduli dan lembut hati (ke arah Tipe 2).",
+                stress: "Kamu jadi tertutup dan curigaan (ke arah Tipe 5).",
+                advice: ["Lembut bukan berarti lemah.", "Dengarkan orang lain.", "Lindungi, jangan intimidasi."]
+            },
+            "9": { 
+                n: "The Peacemaker", 
+                alias: "Si Pendamai",
+                m: "Udahlah, nggak usah ribut. Yang penting akur.", 
+                desire: "Ingin kedamaian batin dan harmoni.",
+                fear: "Takut konflik, perpecahan, dan kehilangan koneksi.",
+                child: "Kamu merasa pendapatmu tidak penting.",
+                growth: "Kamu jadi lebih produktif dan energik (ke arah Tipe 3).",
+                stress: "Kamu jadi cemas dan overthinking (ke arah Tipe 6).",
+                advice: ["Suarakan pendapatmu.", "Konflik kadang perlu untuk solusi.", "Jangan menunda masalah."]
+            }
+        };
+
+        const questions = [
+            { o: [{t:"Aku stres banget kalau lihat sesuatu berantakan atau nggak sesuai aturan.", v:"1"}, {t:"Aku sering merasa nggak enak hati kalau nggak bantuin orang lain.", v:"2"}] },
+            { o: [{t:"Aku fokus ngejar target dan pengen banget diakui sukses.", v:"3"}, {t:"Aku sering merasa beda sendiri, kayak nggak ada yang ngerti aku.", v:"4"}] },
+            { o: [{t:"Aku lebih suka mengamati diam-diam daripada langsung ikutan ngomong.", v:"5"}, {t:"Aku sering cemas mikirin 'gimana kalau nanti ada masalah?'.", v:"6"}] },
+            { o: [{t:"Aku gampang bosan dan selalu cari kesenangan baru.", v:"7"}, {t:"Aku orangnya tegas, blak-blakan, dan nggak takut debat.", v:"8"}] },
+            { o: [{t:"Aku males ribut, mending ngalah aja biar damai.", v:"9"}, {t:"Aku sangat disiplin dan sering ngomel sama diri sendiri kalau salah.", v:"1"}] },
+            { o: [{t:"Aku merasa berharga kalau aku bisa jadi orang yang berguna buat orang lain.", v:"2"}, {t:"Aku kerja keras biar orang kagum sama pencapaianku.", v:"3"}] },
+            { o: [{t:"Mood aku gampang berubah-ubah (moody) dan aku perasa banget.", v:"4"}, {t:"Aku sangat menjaga privasi, nggak suka kalau orang kepo.", v:"5"}] },
+            { o: [{t:"Aku setia kawan banget, tapi juga gampang curiga sama niat orang.", v:"6"}, {t:"Aku punya banyak ide seru, tapi susah nyelesaiin satu-satu.", v:"7"}] },
+            { o: [{t:"Kalau ada yang nggak beres, aku langsung tegur saat itu juga.", v:"8"}, {t:"Aku suka nunda masalah, berharap masalahnya hilang sendiri.", v:"9"}] },
+            { o: [{t:"Kalau mau hasilnya bener, mending aku kerjain sendiri.", v:"1"}, {t:"Aku sering lupa ngurus diri sendiri karena sibuk ngurusin orang lain.", v:"2"}] },
+            { o: [{t:"Aku suka kompetisi dan tantangan yang membuktikan kemampuanku.", v:"3"}, {t:"Kadang aku merasa hampa, kayak ada sesuatu yang hilang di hidupku.", v:"4"}] },
+            { o: [{t:"Aku suka menyendiri buat mendalami hobi atau belajar hal baru.", v:"5"}, {t:"Aku butuh kepastian dan rencana cadangan biar merasa aman.", v:"6"}] },
+            { o: [{t:"Aku selalu berusaha optimis walau keadaan lagi kacau.", v:"7"}, {t:"Aku bakal pasang badan buat melindungi orang yang aku sayang.", v:"8"}] },
+            { o: [{t:"Aku susah bilang 'Enggak' karena takut bikin orang kecewa/marah.", v:"9"}, {t:"Aku susah rileks kalau kerjaan belum beres dengan sempurna.", v:"1"}] },
+            { o: [{t:"Kadang aku sedih karena pengorbananku kayak nggak dihargai.", v:"2"}, {t:"Aku pinter beradaptasi, bisa masuk ke lingkungan mana aja (chameleon).", v:"3"}] },
+            { o: [{t:"Emosi aku tuh intens banget (bisa sedih banget atau seneng banget).", v:"4"}, {t:"Aku lebih percaya data dan logika daripada perasaan (baper).", v:"5"}] },
+            { o: [{t:"Aku orangnya waspada dan bertanggung jawab banget.", v:"6"}, {t:"Aku sering impulsif, tiba-tiba pengen beli ini atau pergi ke situ.", v:"7"}] },
+            { o: [{t:"Aku pantang terlihat lemah atau cengeng di depan orang.", v:"8"}, {t:"Aku paling nyaman kalau suasana tenang, santai, dan harmonis.", v:"9"}] }
+        ];
+
+        let idx = 0;
+        let scores = { "1":0, "2":0, "3":0, "4":0, "5":0, "6":0, "7":0, "8":0, "9":0 };
+        let history = [];
+        let finalType = null;
+
+        function init() {
+            renderLibraryPreview();
+            renderLibraryList();
+        }
+
+        function startTest() {
+            document.getElementById('intro-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            document.getElementById('quiz-view').classList.add('fade-in');
+            renderQ();
+        }
+
+        function renderQ() {
+            const q = questions[idx];
+            document.getElementById('q-num').innerText = idx + 1;
+            const pct = ((idx) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = pct + '%';
+            
+            const div = document.getElementById('options-container');
+            div.innerHTML = '';
+            q.o.forEach((opt) => {
+                const btn = document.createElement('div');
+                btn.className = `glass-card p-5 rounded-2xl cursor-pointer transition transform hover:scale-[1.01] hover:bg-white hover:shadow-lg flex items-center gap-4 group`;
+                const asset = typeAssets[opt.v];
+                btn.innerHTML = `
+                    <div class="ios-icon w-12 h-12 shrink-0 bg-gradient-to-br ${asset.color} ${asset.shadow} group-hover:scale-110 transition">
+                        <i class="fa-solid ${asset.icon} text-white text-lg z-10"></i>
+                    </div>
+                    <span class="font-sans font-medium text-slate-700 text-lg leading-snug">${opt.t}</span>
+                `;
+                btn.onclick = () => nextQ(opt.v);
+                div.appendChild(btn);
+            });
+            document.getElementById('btn-back').disabled = (idx === 0);
+        }
+
+        function nextQ(val) {
+            scores[val]++;
+            history.push(val);
+            if(idx < questions.length - 1) { idx++; renderQ(); } else { showResult(); }
+        }
+
+        function prevQ() {
+            if(idx > 0) {
+                let last = history.pop();
+                scores[last]--;
+                idx--;
+                renderQ();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.remove('hidden');
+            document.getElementById('result-view').classList.add('fade-in');
+
+            let sorted = Object.keys(scores).sort((a,b) => scores[b] - scores[a]);
+            finalType = sorted[0];
+            const d = db[finalType];
+            const asset = typeAssets[finalType];
+
+            document.getElementById('res-type-num').innerText = "TIPE " + finalType;
+            document.getElementById('res-name').innerText = d.n + " (" + d.alias + ")";
+            document.getElementById('res-motto').innerText = `"${d.m}"`;
+            
+            const iconDiv = document.getElementById('res-icon');
+            iconDiv.className = `ios-icon w-24 h-24 rounded-3xl shadow-xl z-10 bg-gradient-to-br ${asset.color} ${asset.shadow}`;
+            document.getElementById('res-fa-icon').className = `fa-solid ${asset.icon} text-4xl text-white z-10`;
+
+            document.getElementById('res-desire').innerText = d.desire;
+            document.getElementById('res-fear').innerText = d.fear;
+            document.getElementById('res-child').innerText = `"${d.child}"`;
+            document.getElementById('res-growth').innerText = d.growth;
+            document.getElementById('res-stress').innerText = d.stress;
+            document.getElementById('res-advice').innerText = ""; // Clear first
+            document.getElementById('res-advice').innerHTML = d.advice.map(t => `<li class="flex items-start gap-2">${t}</li>`).join('');
+
+            let topListHtml = "";
+            for(let i=0; i<3; i++) {
+                let t = sorted[i];
+                let s = scores[t];
+                if(s > 0) {
+                    let pct = Math.round((s / 18) * 100);
+                    let a = typeAssets[t];
+                    topListHtml += `
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white/40 border border-white">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${a.color} flex items-center justify-center text-white text-xs shadow-md">
+                                <i class="fa-solid ${a.icon}"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-sm font-bold text-slate-700">
+                                    <span>Tipe ${t} (${db[t].alias})</span>
+                                    <span>${pct}%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-200 rounded-full mt-1">
+                                    <div class="h-full rounded-full bg-slate-500" style="width:${pct}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            document.getElementById('top-scores-list').innerHTML = topListHtml;
+            window.scrollTo(0,0);
+        }
+
+        // --- UPDATED LIBRARY FEATURE ---
+        function renderLibraryPreview() {
+            const container = document.getElementById('intro-library-preview');
+            Object.keys(db).forEach(key => {
+                const a = typeAssets[key];
+                container.innerHTML += `
+                    <div onclick="openLibraryModal('${key}')" class="cursor-pointer shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${a.color} flex items-center justify-center text-white shadow-md hover:-translate-y-1 transition">
+                        <i class="fa-solid ${a.icon}"></i>
+                    </div>
+                `;
+            });
+        }
+
+        function renderLibraryList() {
+            const container = document.getElementById('library-content');
+            Object.keys(db).forEach(key => {
+                const d = db[key];
+                const a = typeAssets[key];
+                // Added cursor-pointer and onclick
+                container.innerHTML += `
+                    <div onclick="showLibraryDetail('${key}')" class="cursor-pointer bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex gap-4 hover:bg-slate-50 transition active:scale-95">
+                        <div class="shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${a.color} flex items-center justify-center text-white text-xl shadow-md">
+                                <i class="fa-solid ${a.icon}"></i>
+                            </div>
+                            <div class="text-center font-bold text-slate-400 text-sm mt-1">#${key}</div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-serif font-bold text-lg text-slate-800 flex justify-between items-center">
+                                ${d.n} <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                            </h4>
+                            <p class="text-xs font-bold text-ios-purple mb-1 uppercase tracking-wide">${d.alias}</p>
+                            <p class="text-sm text-slate-600 italic line-clamp-2">"${d.m}"</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function showLibraryDetail(key) {
+            const d = db[key];
+            const a = typeAssets[key];
+
+            // Populate Detail View
+            document.getElementById('lib-det-type').innerText = "TIPE " + key;
+            document.getElementById('lib-det-name').innerText = d.n + " (" + d.alias + ")";
+            document.getElementById('lib-det-motto').innerText = `"${d.m}"`;
+            
+            const iconDiv = document.getElementById('lib-det-icon');
+            iconDiv.className = `ios-icon w-20 h-20 rounded-3xl shadow-xl z-10 bg-gradient-to-br ${a.color} ${a.shadow}`;
+            document.getElementById('lib-det-fa').className = `fa-solid ${a.icon} text-3xl text-white z-10`;
+
+            document.getElementById('lib-det-desire').innerText = d.desire;
+            document.getElementById('lib-det-fear').innerText = d.fear;
+            document.getElementById('lib-det-growth').innerText = d.growth;
+            document.getElementById('lib-det-stress').innerText = d.stress;
+            document.getElementById('lib-det-advice').innerHTML = d.advice.map(t => `<li>${t}</li>`).join('');
+
+            // Slide Animation
+            const listDiv = document.getElementById('lib-view-list');
+            const detailDiv = document.getElementById('lib-view-detail');
+            
+            detailDiv.classList.remove('hidden');
+            detailDiv.classList.add('slide-in-right');
+        }
+
+        function hideLibraryDetail() {
+            const detailDiv = document.getElementById('lib-view-detail');
+            detailDiv.classList.add('slide-out-right');
+            setTimeout(() => {
+                detailDiv.classList.add('hidden');
+                detailDiv.classList.remove('slide-out-right', 'slide-in-right');
+            }, 300);
+        }
+
+function openLibraryModal(targetKey = null) {
+            const modal = document.getElementById('library-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            
+            modal.classList.remove('hidden');
+            
+            // Animasi Masuk (Zoom In + Fade In)
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('scale-90', 'opacity-0', 'translate-y-10');
+                content.classList.add('scale-100', 'opacity-100', 'translate-y-0');
+            }, 10);
+
+            if(targetKey) {
+                showLibraryDetail(targetKey);
+            }
+        }
+
+        function closeLibraryModal() {
+            const modal = document.getElementById('library-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            
+            // Animasi Keluar (Zoom Out + Fade Out)
+            backdrop.classList.add('opacity-0');
+            content.classList.remove('scale-100', 'opacity-100', 'translate-y-0');
+            content.classList.add('scale-90', 'opacity-0', 'translate-y-10');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('lib-view-detail').classList.add('hidden');
+            }, 300);
+        }
+        function shareWhatsapp() {
+            if(!finalType) return;
+            const d = db[finalType];
+            const text = `Aku habis tes Enneagram, ternyata aku Tipe ${finalType}: ${d.alias}.\n\n"${d.m}"\n\nCek tipe kepribadianmu di sini!`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        init();
+    </script>
+</body>
+</html>
